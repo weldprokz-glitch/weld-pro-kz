@@ -1,162 +1,40 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101923">
-<meta name="description" content="WELD PRO KZ — сварочная платформа Казахстана. Заказы, мастера, расчёты и справочник.">
-<title>WELD PRO KZ — Сварочная платформа</title>
-<style>
-:root{--bg:#0d151e;--panel:#15212d;--panel2:#1b2a38;--line:#2b3c4d;--text:#f4f7fa;--muted:#9eafbd;--orange:#ff9b2f;--orange2:#ffc06b;--green:#42c58a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d151e,#111e2a 55%,#0b131b);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.wrap{max-width:1080px;margin:auto;padding:0 16px 100px}
-header{position:sticky;top:0;z-index:5;background:rgba(13,21,30,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head{max-width:1080px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ffb34d,#ed7818);display:grid;place-items:center;color:#17212b;font-size:24px;font-weight:900;box-shadow:0 5px 22px #ff982f33}
-.brand{font-weight:900;letter-spacing:1.3px;font-size:18px}.brand span{color:var(--orange)}.tag{font-size:11px;color:var(--muted);margin-top:2px}.spacer{flex:1}
-.pill{border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:var(--muted);font-size:12px}
-.hero{margin:22px 0 18px;padding:25px;border:1px solid #354556;border-radius:24px;background:radial-gradient(circle at 90% 15%,#ff9b2f22,transparent 34%),linear-gradient(125deg,#1b2a38,#111c27);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-40px;bottom:-100px;width:240px;height:240px;border:1px solid #ff9b2f35;border-radius:50%;box-shadow:0 0 0 25px #ff9b2f09,0 0 0 55px #ff9b2f07}
-.eyebrow{color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-size:clamp(29px,6vw,48px);line-height:1.04;margin:10px 0}.hero p{max-width:560px;color:#bdc9d3;line-height:1.55;margin:0 0 18px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:750;background:var(--orange);color:#17212b}.btn.secondary{background:#263746;color:var(--text);border:1px solid #405364}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn:disabled{opacity:.4;cursor:not-allowed}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.tabs button{white-space:nowrap;background:#172431;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 14px}.tabs button.active{background:var(--orange);color:#17212b;border-color:var(--orange);font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#182634,#14202b);border:1px solid var(--line);border-radius:18px;padding:16px}.card h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.icon{font-size:24px;margin-bottom:10px}
-.section-title{font-size:22px;margin:22px 0 12px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
-.role-switch{display:flex;background:#111c26;border:1px solid var(--line);padding:4px;border-radius:14px;gap:4px}.role-switch button{flex:1;background:transparent;border:0;color:var(--muted);padding:11px;border-radius:10px}.role-switch button.active{background:#304253;color:white;font-weight:800}
-.form{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:13px;color:#c4d0d9;font-weight:650}.field input,.field select,.field textarea{width:100%;background:#0f1922;border:1px solid #35495b;color:var(--text);padding:12px;border-radius:11px;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
-.orders{display:grid;gap:12px}.order{background:#172532;border:1px solid var(--line);border-radius:17px;padding:16px}.order-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.status{color:#7fe0b2;background:#1b3b32;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.price{color:var(--orange2);font-size:19px;font-weight:900}.order h3{margin:12px 0 6px}.order p{color:#b4c2cd;font-size:13px;line-height:1.5}.meta{font-size:12px;color:var(--muted)}
-.notice{border:1px solid #3c735d;background:#173328;color:#b7f0d2;border-radius:12px;padding:11px;font-size:13px}
-.empty{border:1px dashed #405364;border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#101b25;border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:20px;color:var(--orange2)}.stat span{font-size:11px;color:var(--muted)}
-footer{margin-top:35px;border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px;text-align:center}
-.small{font-size:11px;color:var(--muted)}.hide{display:none!important}
-@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero{padding:34px}.wrap{padding-left:22px;padding-right:22px}}
-@media(max-width:430px){.hero{padding:20px}.grid{gap:9px}.card{padding:13px}.pill{display:none}.brand{font-size:16px}}
-</style>
-</head>
-<body>
-<header><div class="head">
-  <div class="logo">W</div>
-  <div><div class="brand">WELD <span>PRO</span> KZ</div><div class="tag">СВАРОЧНАЯ ПЛАТФОРМА КАЗАХСТАНА</div></div>
-  <div class="spacer"></div><div class="pill">📍 Астана</div>
-</div></header>
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">Работа • Мастера • Металл</div>
-    <h1>Сварка начинается<br>здесь.</h1>
-    <p>Находите заказы, выбирайте мастеров и рассчитывайте материалы. Одна платформа для сварщиков и заказчиков Казахстана.</p>
-    <div class="actions"><button class="btn" onclick="showTab('publish')">＋ Разместить заказ</button><button class="btn secondary" onclick="showTab('orders')">Смотреть заказы</button></div>
-    <div class="stats"><div class="stat"><b id="countOrders">2</b><span>заказа в демо</span></div><div class="stat"><b>2</b><span>роли</span></div><div class="stat"><b>KZ</b><span>Казахстан</span></div></div>
-  </section>
+W
+WELD PRO KZ
+СВАРОЧНАЯ ПЛАТФОРМА КАЗАХСТАНА
 
-  <div class="role-switch" aria-label="Выберите роль">
-    <button id="customerRole" class="active" onclick="setRole('customer')">Я заказчик</button>
-    <button id="welderRole" onclick="setRole('welder')">Я сварщик</button>
-  </div>
-  <nav class="tabs" style="margin-top:14px">
-    <button class="active" data-tab="home" onclick="showTab('home')">Главная</button>
-    <button data-tab="orders" onclick="showTab('orders')">Заказы</button>
-    <button data-tab="publish" onclick="showTab('publish')">＋ Создать заказ</button>
-    <button data-tab="calculator" onclick="showTab('calculator')">Калькулятор</button>
-    <button data-tab="guide" onclick="showTab('guide')">Справочник</button>
-  </nav><button data-tab="about" onclick="showTab('about')">О нас</button>
-
-  <section id="home" class="tabview">
-    <h2 class="section-title" id="welcomeTitle">Добро пожаловать, заказчик!</h2>
-    <div class="grid">
-      <article class="card"><div class="icon">🧰</div><h3>Биржа заказов</h3><div class="muted">Публикуйте заявки и находите исполнителей.</div></article>
-      <article class="card"><div class="icon">👨‍🏭</div><h3>Мастера</h3><div class="muted">Смотрите специализации и примеры работ.</div></article>
-      <article class="card"><div class="icon">📐</div><h3>Калькулятор</h3><div class="muted">Оцените массу стального листа и стоимость.</div></article>
-      <article class="card"><div class="icon">📚</div><h3>Справочник</h3><div class="muted">Базовые сведения о способах сварки.</div></article>
-    </div>
-    <h2 class="section-title">Последние заказы</h2><div id="homeOrders" class="orders"></div>
-  </section>
-
-  <section id="orders" class="tabview hide">
-    <div class="row between"><h2 class="section-title">Лента заказов</h2><select id="filterCategory" onchange="renderOrders()" style="background:#15212d;color:white;border:1px solid #35495b;border-radius:10px;padding:9px"><option value="">Все категории</option><option>Изготовление ворот</option><option>Заборы и ограждения</option><option>Навесы и крыши</option><option>Металлоконструкции</option><option>Сварка труб</option><option>Ремонт и выезд</option></select></div>
-    <div id="ordersList" class="orders"></div>
-  </section>
-
-  <section id="publish" class="tabview hide">
-    <h2 class="section-title">Разместить заказ</h2>
-    <div class="card">
-      <form id="orderForm" class="form">
-        <div class="field"><label for="category">Что нужно сделать?</label><select id="category" required><option>Изготовление ворот</option><option>Заборы и ограждения</option><option>Навесы и крыши</option><option>Металлоконструкции</option><option>Сварка труб</option><option>Ремонт и выезд</option></select></div>
-        <div class="field"><label for="district">Город / район</label><select id="district"><option>Астана, район Алматы</option><option>Астана, район Есиль</option><option>Астана, район Сарыарка</option><option>Астана, район Байконыр</option><option>Астана, район Нура</option></select></div>
-        <div class="field"><label for="description">Описание работы</label><textarea id="description" placeholder="Размеры, материал, сроки, дополнительные требования..." required></textarea></div>
-        <div class="field"><label for="budget">Бюджет</label><select id="budget"><option>Договорная</option><option>До 20 000 ₸</option><option>20 000–50 000 ₸</option><option>50 000–100 000 ₸</option><option>Более 100 000 ₸</option></select></div>
-        <div class="field"><label for="phone">Телефон для связи</label><input id="phone" type="tel" inputmode="tel" placeholder="+7 7XX XXX XX XX" required></div>
-        <button class="btn" type="submit">Опубликовать в демо-ленте</button>
-        <div class="small">Демо-версия: объявления хранятся только в этом браузере на этом устройстве. Для общей ленты всех пользователей потребуется подключить сервер и базу данных.</div>
-        <div id="formMessage"></div>
-      </form>
-    </div>
-  </section>
-
-  <section id="calculator" class="tabview hide">
-    <h2 class="section-title">Калькулятор металла</h2>
-    <div class="card form">
-      <div class="field"><label for="length">Длина листа (м)</label><input id="length" type="number" min="0" step="0.01" value="1"></div>
-      <div class="field"><label for="width">Ширина листа (м)</label><input id="width" type="number" min="0" step="0.01" value="1"></div>
-      <div class="field"><label for="thickness">Толщина (мм)</label><input id="thickness" type="number" min="0" step="0.1" value="5"></div>
-      <div class="field"><label for="quantity">Количество (шт.)</label><input id="quantity" type="number" min="0" step="1" value="1"></div>
-      <div class="field"><label for="kgPrice">Цена за кг (₸)</label><input id="kgPrice" type="number" min="0" value="500"></div>
-      <div class="card" style="background:#101b25"><div class="muted">Расчётная масса</div><div class="price" id="weightResult">39,25 кг</div><div class="muted" style="margin-top:8px">Ориентировочная стоимость</div><div class="price" id="costResult">19 625 ₸</div></div>
-      <div class="small">Формула для стали: длина × ширина × толщина × 7 850 кг/м³ × количество. Без учёта отходов и допусков.</div>
-    </div>
-  </section>
-
-  <section id="guide" class="tabview hide">
-    <h2 class="section-title">Справочник сварщика</h2>
-    <div class="grid">
-      <article class="card"><div class="icon">⚡</div><h3>MMA</h3><p class="muted">Ручная дуговая сварка покрытым электродом. Часто используется для монтажных и ремонтных работ.</p></article>
-      <article class="card"><div class="icon">🛠️</div><h3>MIG/MAG</h3><p class="muted">Полуавтоматическая сварка плавящейся проволокой в защитном газе или активной газовой смеси.</p></article>
-      <article class="card"><div class="icon">🔥</div><h3>TIG</h3><p class="muted">Аргонодуговая сварка неплавящимся вольфрамовым электродом.</p></article>
-      <article class="card"><div class="icon">🦺</div><h3>Безопасность</h3><p class="muted">Используйте маску, перчатки, защитную одежду и вентиляцию. Соблюдайте требования безопасности.</p></article>
-    </div>
-    <p class="small">Справочные сведения носят общий характер. Режимы сварки подбирают по материалу, толщине, оборудованию и технологии.</p>
-  </section><section id="about" class="tabview hide">
-  <h2 class="section-title">О нас</h2>
-  <div class="card">
-    <h3>WELD PRO KZ</h3>
-    <p class="muted">Казахстанская платформа, объединяющая сварщиков, заказчиков и специалистов по металлообработке.</p>
-    <p class="muted">Наша цель — сделать поиск сварочных услуг, размещение заказов и взаимодействие между заказчиками и мастерами простым и доступным по всему Казахстану.</p>
-    <p class="muted"><b>Основатель и владелец проекта:</b> Дархан Каирбеков.</p>
-    <p class="muted"><b>Год основания:</b> 2026.</p>
-  </div>
-</section><section id="about" class="tabview hide">
-  <h2 class="section-title">О нас</h2>
-  <div class="card">
-    <h3>WELD PRO KZ</h3>
-    <p class="muted">Казахстанская платформа, объединяющая сварщиков, заказчиков и специалистов по металлообработке.</p>
-    <p class="muted">Наша цель — сделать поиск сварочных услуг, размещение заказов и взаимодействие между заказчиками и мастерами простым и доступным по всему Казахстану.</p>
-    <p class="muted"><b>Основатель и владелец проекта:</b> Дархан Каирбеков.</p>
-    <p class="muted"><b>Год основания:</b> 2026.</p>
-  </div>
-</section>
-  <<footer>WELD PRO KZ · Сварочная платформа Казахстана<br><span>Первая веб-версия · Демо-режим</span></footer>
-</main>
-<script>
-const seed=[
-{id:1,category:"Изготовление ворот",district:"Астана, район Алматы",description:"Нужны распашные металлические ворота. Размеры и детали обсудим по телефону.",budget:"Договорная",phone:"",created:Date.now(),demo:true},
-{id:2,category:"Сварка труб",district:"Астана, район Есиль",description:"Небольшой объём сварочных работ по металлическим трубам.",budget:"20 000–50 000 ₸",phone:"",created:Date.now()-3600000,demo:true}
-];
-let role="customer";
-function getOrders(){try{return JSON.parse(localStorage.getItem("weldpro_orders"))||seed}catch(e){return seed}}
-function saveOrders(a){localStorage.setItem("weldpro_orders",JSON.stringify(a))}
-function setRole(r){role=r;document.getElementById("customerRole").classList.toggle("active",r==="customer");document.getElementById("welderRole").classList.toggle("active",r==="welder");document.getElementById("welcomeTitle").textContent=r==="customer"?"Добро пожаловать, заказчик!":"Добро пожаловать, сварщик!";if(r==="welder")showTab("orders");else showTab("home")}
-function showTab(id){document.querySelectorAll(".tabview").forEach(x=>x.classList.add("hide"));document.getElementById(id).classList.remove("hide");document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="orders")renderOrders();if(id==="home")renderHome();window.scrollTo({top:0,behavior:"smooth"})}
-function cardHTML(o){let call=o.phone?`<a class="btn" style="display:inline-block;text-decoration:none;margin-top:8px" href="tel:${o.phone.replace(/[^\d+]/g,"")}">☎ Позвонить заказчику</a>`:`<span class="small">Телефон в демо-объявлении не указан</span>`;return `<article class="order"><div class="order-top"><span class="status">● Активен</span><span class="meta">${o.demo?"Пример":"Новый заказ"}</span></div><h3>${escapeHTML(o.category)}</h3><div class="meta">📍 ${escapeHTML(o.district)}</div><p>${escapeHTML(o.description)}</p><div class="price">${escapeHTML(o.budget)}</div>${call}</article>`}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderOrders(){let a=getOrders();let f=document.getElementById("filterCategory").value;if(f)a=a.filter(o=>o.category===f);document.getElementById("ordersList").innerHTML=a.length?a.map(cardHTML).join(""):'<div class="empty">Пока нет заказов в этой категории.</div>';document.getElementById("countOrders").textContent=getOrders().length}
-function renderHome(){let a=getOrders().slice(0,2);document.getElementById("homeOrders").innerHTML=a.map(cardHTML).join("");document.getElementById("countOrders").textContent=getOrders().length}
-document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();let o={id:Date.now(),category:document.getElementById("category").value,district:document.getElementById("district").value,description:document.getElementById("description").value.trim(),budget:document.getElementById("budget").value,phone:document.getElementById("phone").value.trim(),created:Date.now(),demo:false};let a=getOrders();a.unshift(o);saveOrders(a);document.getElementById("formMessage").innerHTML='<div class="notice">Заказ добавлен в демо-ленту на этом устройстве.</div>';e.target.reset();renderOrders();document.getElementById("countOrders").textContent=a.length});
-function calc(){let l=+document.getElementById("length").value||0,w=+document.getElementById("width").value||0,t=+document.getElementById("thickness").value||0,q=+document.getElementById("quantity").value||0,p=+document.getElementById("kgPrice").value||0;let kg=l*w*(t/1000)*7850*q;document.getElementById("weightResult").textContent=kg.toLocaleString("ru-RU",{maximumFractionDigits:2})+" кг";document.getElementById("costResult").textContent=Math.round(kg*p).toLocaleString("ru-RU")+" ₸"}
-["length","width","thickness","quantity","kgPrice"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
-renderHome();calc();
-</script>
-</body>
-</html>
+📍 Астана
+РАБОТА • МАСТЕРА • МЕТАЛЛ
+Сварка начинается здесь.
+Находите заказы, выбирайте мастеров и рассчитывайте материалы. Одна платформа для сварщиков и заказчиков Казахстана.
+＋ Разместить заказ
+Смотреть заказы
+—
+заказов в базе
+2
+роли
+KZ
+Казахстан
+Подключение к базе данных…
+Я заказчик
+Я сварщик
+Главная
+Заказы
+＋ Создать заказ
+Калькулятор
+Справочник
+О нас
+Добро пожаловать, заказчик!
+🧰
+Биржа заказов
+Публикуйте заявки и находите исполнителей.
+👨‍🏭
+Мастера
+Смотрите специализации и примеры работ.
+📐
+Калькулятор
+Оцените массу стального листа и стоимость.
+📚
+Справочник
+Базовые сведения о способах сварки.
+Последние заказы
+© 2026 WELD PRO KZ
