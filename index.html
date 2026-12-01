@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,71 +9,260 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1018;--panel:#131d2a;--panel2:#192637;--text:#f4f7fb;--muted:#9eacbd;--orange:#ff8a24;--line:#263447;--green:#35c98a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:10;background:rgba(11,16,24,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span,h1 span{color:var(--orange)}.navlinks{display:flex;gap:18px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}
-.container{max-width:1150px;margin:auto;padding:0 20px}.hero{padding:65px 0 50px}.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}.eyebrow{color:var(--orange);font-weight:800;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(38px,6vw,65px);line-height:1.04;margin:15px 0}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--orange);color:#17120d}.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}
-.hero-card{background:linear-gradient(145deg,#1c2a3c,#111a26);border:1px solid var(--line);border-radius:20px;padding:25px}.hero-card .big{font-size:52px;font-weight:900;color:var(--orange)}.hero-card p{font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:var(--panel);padding:15px;border-radius:12px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}
-section{padding:45px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}h2{font-size:30px;margin:0 0 8px}h3{margin:12px 0 6px}.sub{color:var(--muted);margin:0;line-height:1.5}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.category{transition:.2s}.category:hover{border-color:var(--orange);transform:translateY(-2px)}
-.emoji{font-size:30px}.category p,.order p{color:var(--muted);font-size:14px;line-height:1.5}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-input,select,textarea{width:100%;background:#0d1520;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--orange)}
-.toolbar input{flex:1;min-width:180px}.toolbar select{width:auto;min-width:150px}.order-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.order h3{margin:10px 0}.tag{display:inline-block;background:#26364a;color:#dbe8f6;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px}.price{font-size:21px;color:var(--green);font-weight:900;margin-top:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field.full{grid-column:1/-1}textarea{resize:vertical;min-height:95px}
-.notice{padding:12px;border:1px solid #66502e;background:#2a2115;color:#ffd49c;border-radius:10px;font-size:13px;line-height:1.5;margin-top:15px}.empty{color:var(--muted);padding:25px;text-align:center;grid-column:1/-1}
-.calc-result{font-size:32px;font-weight:900;color:var(--green);margin:18px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step-number{font-size:28px;color:var(--orange);font-weight:900}.hidden{display:none!important}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.photo-preview,.order-photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.photo-preview img,.order-photos img{width:92px;height:82px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}.photo-help{font-size:12px;color:var(--muted);margin-top:7px}
-@media(max-width:750px){.nav{padding:13px 15px}.navlinks{gap:10px}.navlinks a{font-size:12px}.hero{padding:40px 0 25px}.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.order-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr}h2{font-size:25px}}
-@media(max-width:430px){.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,24,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span,h1 span{color:var(--orange)}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}
+.container{max-width:1150px;margin:auto;padding:0 20px}
+.hero{padding:65px 0 50px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.eyebrow{color:var(--orange);font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.04;margin:15px 0}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--orange);color:#17120d}
+.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.hero-card{background:linear-gradient(145deg,#1c2a3c,#111a26);border:1px solid var(--line);border-radius:20px;padding:25px}
+.hero-card .big{font-size:52px;font-weight:900;color:var(--orange)}
+.hero-card p{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:var(--panel);padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:22px}
+.stat small{color:var(--muted)}
+section{padding:45px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h2{font-size:30px;margin:0 0 8px}
+h3{margin:12px 0 6px}
+.sub{color:var(--muted);margin:0;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.category{transition:.2s}
+.category:hover{border-color:var(--orange);transform:translateY(-2px)}
+.emoji{font-size:30px}
+.category p,.order p{color:var(--muted);font-size:14px;line-height:1.5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+input,select,textarea{width:100%;background:#0d1520;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:150px}
+.order-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.order h3{margin:10px 0}
+.tag{display:inline-block;background:#26364a;color:#dbe8f6;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px}
+.price{font-size:21px;color:var(--green);font-weight:900;margin-top:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+.field.full{grid-column:1/-1}
+textarea{resize:vertical;min-height:95px}
+.notice{padding:12px;border:1px solid #66502e;background:#2a2115;color:#ffd49c;border-radius:10px;font-size:13px;line-height:1.5;margin-top:15px}
+.empty{color:var(--muted);padding:25px;text-align:center;grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step-number{font-size:28px;color:var(--orange);font-weight:900}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.photo-preview,.order-photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.photo-preview img,.order-photos img{width:92px;height:82px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.photo-help{font-size:12px;color:var(--muted);margin-top:7px}
+.owner-code{background:#0d1520;border:1px solid var(--orange);border-radius:12px;padding:16px;margin-top:15px}
+.owner-code strong{display:block;font-size:18px;letter-spacing:1px;overflow-wrap:anywhere;color:var(--orange);margin:10px 0}
+.response-card{background:#0d1520;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}
+@media(max-width:750px){
+ .nav{padding:13px 15px}
+ .navlinks{gap:10px}
+ .navlinks a{font-size:12px}
+ .hero{padding:40px 0 25px}
+ .hero-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr}
+ .order-list{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ h2{font-size:25px}
+}
+@media(max-width:430px){
+ .navlinks a:nth-child(2){display:none}
+ .grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">WELD <span>PRO</span> KZ</div><nav class="navlinks"><a href="#home">Главная</a><a href="#orders">Заказы</a><a href="#workers">Сварщикам</a></nav></div></header>
-<main><div class="container">
-<section class="hero" id="home"><div class="hero-grid"><div><div class="eyebrow">ЕДИНАЯ ПЛАТФОРМА СВАРОЧНЫХ УСЛУГ</div><h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1><p>Находите заказы, сварщиков и клиентов. WELD PRO KZ объединяет сварочную отрасль Казахстана на одной платформе.</p><div class="actions"><a href="#orders"><button class="btn">Найти заказ</button></a><a href="#publish"><button class="btn secondary">Разместить заказ</button></a></div></div>
-<div class="hero-card"><div class="eyebrow">WELD PRO KZ</div><div class="big">01</div><h2>Сварочная отрасль — в одном месте</h2><p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p><div class="stats"><div class="stat"><strong id="statOrders">—</strong><small>Заказов</small></div><div class="stat"><strong>24/7</strong><small>Доступ</small></div><div class="stat"><strong>KZ</strong><small>Казахстан</small></div></div></div></div></section>
-<section id="categories"><div class="section-head"><div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div></div><div class="grid">
-<div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div><div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div><div class="panel category"><div class="emoji">🚰</div><h3>Трубы и отопление</h3><p>Монтаж труб, ремонт систем и соединений.</p></div><div class="panel category"><div class="emoji">🚗</div><h3>Автосварка</h3><p>Ремонт кузова, глушителей и металлических деталей.</p></div><div class="panel category"><div class="emoji">🏭</div><h3>Промышленность</h3><p>Монтаж и ремонт промышленных конструкций.</p></div><div class="panel category"><div class="emoji">🛠️</div><h3>Ремонт металла</h3><p>Восстановление, усиление и ремонт изделий.</p></div></div></section>
-<section id="orders"><div class="section-head"><div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div></div><div class="toolbar"><input id="search" placeholder="Поиск по заказам..."><select id="cityFilter"><option value="">Все города</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select></div><div class="order-list" id="orderList"><div class="empty">Загружаем заказы...</div></div></section>
-<section id="myOrders">
-  <div class="section-head">
-    <div>
-      <h2>Мои заказы</h2>
-      <p class="sub">Введите личный код, чтобы посмотреть отклики сварщиков</p>
-    </div>
+<header>
+ <div class="nav">
+  <div class="logo">WELD <span>PRO</span> KZ</div>
+  <nav class="navlinks">
+   <a href="#home">Главная</a>
+   <a href="#orders">Заказы</a>
+   <a href="#myOrders">Мои заказы</a>
+   <a href="#workers">Сварщикам</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="container">
+
+<section class="hero" id="home">
+ <div class="hero-grid">
+  <div>
+   <div class="eyebrow">ЕДИНАЯ ПЛАТФОРМА СВАРОЧНЫХ УСЛУГ</div>
+   <h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1>
+   <p>Находите заказы, сварщиков и клиентов. WELD PRO KZ объединяет сварочную отрасль Казахстана на одной платформе.</p>
+   <div class="actions">
+    <a href="#orders"><button class="btn">Найти заказ</button></a>
+    <a href="#publish"><button class="btn secondary">Разместить заказ</button></a>
+   </div>
   </div>
-  <div class="panel">
-    <div class="field">
-      <label>Ваш личный код</label>
-      <input id="ownerCodeInput" placeholder="Введите код заказа">
-    </div>
-    <button class="btn" type="button" id="findMyOrder">Найти мой заказ</button>
-    <div id="myOrderResult" style="margin-top:15px"></div>
+  <div class="hero-card">
+   <div class="eyebrow">WELD PRO KZ</div>
+   <div class="big">01</div>
+   <h2>Сварочная отрасль — в одном месте</h2>
+   <p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p>
+   <div class="stats">
+    <div class="stat"><strong id="statOrders">—</strong><small>Заказов</small></div>
+    <div class="stat"><strong>24/7</strong><small>Доступ</small></div>
+    <div class="stat"><strong>KZ</strong><small>Казахстан</small></div>
+   </div>
   </div>
+ </div>
 </section>
 
-<section id="publish"><div class="section-head"><div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div></div><div class="panel">
-<form id="orderForm" class="form-grid">
-<div class="field"><label>Название работы *</label><input id="title" required placeholder="Например: изготовить ворота"></div>
-<div class="field"><label>Категория *</label><select id="category" required><option value="">Выберите категорию</option><option>Металлоконструкции</option><option>Сварочные работы</option><option>Трубы и отопление</option><option>Автосварка</option><option>Промышленность</option><option>Ремонт металла</option></select></div>
-<div class="field"><label>Город *</label><select id="city" required><option value="">Выберите город</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select></div>
-<div class="field"><label>Бюджет, тенге</label><input id="budget" type="number" min="0" placeholder="Например: 50000"></div>
-<div class="field full"><label>Описание работы *</label><textarea id="description" required placeholder="Что нужно сделать, размеры, материалы, сроки..."></textarea></div>
-<div class="field full"><label>Фотографии работы (до 5 фото)</label><input id="orderPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="photo-help">Можно прикрепить до 5 изображений JPG, PNG или WEBP. Максимум 5 МБ каждое.</div><div id="photoPreview" class="photo-preview"></div></div>
-<div class="field"><label>Телефон для связи *</label><input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX"></div><div class="field"><label>Ваше имя</label><input id="author" placeholder="Как к вам обращаться"></div>
-<div class="field full"><button class="btn" type="submit" id="publishButton">Опубликовать заказ</button><div class="notice">На начальном этапе размещение бесплатное. Телефон сохраняется в базе и не показывается в общей ленте заказов.</div><p id="formMessage" class="sub" role="status"></p></div>
-</form></div></section>
+<section id="categories">
+ <div class="section-head">
+  <div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div>
+ </div>
+ <div class="grid">
+  <div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div>
+  <div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div>
+  <div class="panel category"><div class="emoji">🚰</div><h3>Трубы и отопление</h3><p>Монтаж труб, ремонт систем и соединений.</p></div>
+  <div class="panel category"><div class="emoji">🚗</div><h3>Автосварка</h3><p>Ремонт кузова, глушителей и металлических деталей.</p></div>
+  <div class="panel category"><div class="emoji">🏭</div><h3>Промышленность</h3><p>Монтаж и ремонт промышленных конструкций.</p></div>
+  <div class="panel category"><div class="emoji">🛠️</div><h3>Ремонт металла</h3><p>Восстановление, усиление и ремонт изделий.</p></div>
+ </div>
+</section>
 
-<section id="workers"><div class="section-head"><div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div></div><div class="grid"><div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div><div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div><div class="panel"><div class="emoji">📈</div><h3>Развивайтесь</h3><p class="sub">Создавайте репутацию и расширяйте круг клиентов.</p></div></div></section>
-<section id="about"><div class="section-head"><div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div></div><div class="steps"><div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div><div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div><div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div></div></section>
-<section id="adminAccess"><div class="section-head"><div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div></div><div class="panel"><form id="adminLogin" class="form-grid"><div class="field"><label>Email администратора</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field"><label>Пароль</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><div class="field full"><button class="btn" type="submit">Войти в панель</button><p id="adminMessage" class="sub" role="status"></p></div></form><div id="adminPanel" class="hidden"><div class="toolbar"><strong>Управление заказами</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div><div id="adminOrders" class="order-list"></div></div></div></section>
-</div></main>
-<footer><div class="container"><div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div><div>© 2026 WELD PRO KZ. Все права защищены.</div></div></footer>
+<section id="orders">
+ <div class="section-head">
+  <div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div>
+ </div>
+ <div class="toolbar">
+  <input id="search" placeholder="Поиск по заказам...">
+  <select id="cityFilter">
+   <option value="">Все города</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option>
+  </select>
+ </div>
+ <div class="order-list" id="orderList"><div class="empty">Загружаем заказы...</div></div>
+</section>
+
+<section id="myOrders">
+ <div class="section-head">
+  <div><h2>Мои заказы</h2><p class="sub">Введите личный код, чтобы посмотреть отклики сварщиков</p></div>
+ </div>
+ <div class="panel">
+  <div class="field">
+   <label>Ваш личный код</label>
+   <input id="ownerCodeInput" autocomplete="off" placeholder="Введите личный код заказа">
+  </div>
+  <button class="btn" type="button" id="findMyOrder" style="margin-top:12px">Найти мой заказ</button>
+  <div id="myOrderResult" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<section id="publish">
+ <div class="section-head">
+  <div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div>
+ </div>
+ <div class="panel">
+  <form id="orderForm" class="form-grid">
+   <div class="field"><label>Название работы *</label><input id="title" required placeholder="Например: изготовить ворота"></div>
+   <div class="field">
+    <label>Категория *</label>
+    <select id="category" required>
+     <option value="">Выберите категорию</option><option>Металлоконструкции</option><option>Сварочные работы</option><option>Трубы и отопление</option><option>Автосварка</option><option>Промышленность</option><option>Ремонт металла</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Город *</label>
+    <select id="city" required>
+     <option value="">Выберите город</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option>
+    </select>
+   </div>
+   <div class="field"><label>Бюджет, тенге</label><input id="budget" type="number" min="0" placeholder="Например: 50000"></div>
+   <div class="field full"><label>Описание работы *</label><textarea id="description" required placeholder="Что нужно сделать, размеры, материалы, сроки..."></textarea></div>
+   <div class="field full">
+    <label>Фотографии работы (до 5 фото)</label>
+    <input id="orderPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="photo-help">Можно прикрепить до 5 изображений JPG, PNG или WEBP. Максимум 5 МБ каждое.</div>
+    <div id="photoPreview" class="photo-preview"></div>
+   </div>
+   <div class="field"><label>Телефон для связи *</label><input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX"></div>
+   <div class="field"><label>Ваше имя</label><input id="author" placeholder="Как к вам обращаться"></div>
+   <div class="field full">
+    <button class="btn" type="submit" id="publishButton">Опубликовать заказ</button>
+    <div class="notice">На начальном этапе размещение бесплатное. Телефон сохраняется в базе и не показывается в общей ленте заказов.</div>
+    <p id="formMessage" class="sub" role="status"></p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section id="workers">
+ <div class="section-head">
+  <div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div>
+ </div>
+ <div class="grid">
+  <div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div>
+  <div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div>
+  <div class="panel"><div class="emoji">📈</div><h3>Развивайтесь</h3><p class="sub">Создавайте репутацию и расширяйте круг клиентов.</p></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-head">
+  <div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div>
+ </div>
+ <div class="steps">
+  <div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div>
+  <div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div>
+  <div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div>
+ </div>
+</section>
+
+<section id="adminAccess">
+ <div class="section-head">
+  <div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div>
+ </div>
+ <div class="panel">
+  <form id="adminLogin" class="form-grid">
+   <div class="field"><label>Email администратора</label><input id="adminEmail" type="email" required autocomplete="username"></div>
+   <div class="field"><label>Пароль</label><input id="adminPassword" type="password" required autocomplete="current-password"></div>
+   <div class="field full"><button class="btn" type="submit">Войти в панель</button><p id="adminMessage" class="sub" role="status"></p></div>
+  </form>
+  <div id="adminPanel" class="hidden">
+   <div class="toolbar"><strong>Управление заказами</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div>
+   <div id="adminOrders" class="order-list"></div>
+  </div>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+ <div class="container">
+  <div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div>
+  <div>© 2026 WELD PRO KZ. Все права защищены.</div>
+ </div>
+</footer>
+
 <script>
 const SUPABASE_URL="https://bpozmwdoexotbpjscxeq.supabase.co";
 const SUPABASE_KEY="sb_publishable_3Tuqp2HBafeehaT4GMGLVw_cNrBMj53";
@@ -176,13 +366,13 @@ async function renderOrders(){
 
  list.innerHTML=orders.map(o=>`
  <article class="panel order">
- <span class="tag">${escapeHTML(o.category)}</span>
- <span class="tag">📍 ${escapeHTML(o.city)}</span>
- <h3>${escapeHTML(o.title)}</h3>
- <p>${escapeHTML(o.description)}</p>
- ${photosHTML(o.photos)}
- <div class="price">${o.budget?Number(o.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
- <p>${escapeHTML(o.author||"Заказчик")}</p>
+  <span class="tag">${escapeHTML(o.category)}</span>
+  <span class="tag">📍 ${escapeHTML(o.city)}</span>
+  <h3>${escapeHTML(o.title)}</h3>
+  <p>${escapeHTML(o.description)}</p>
+  ${photosHTML(o.photos)}
+  <div class="price">${o.budget?Number(o.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+  <p>${escapeHTML(o.author||"Заказчик")}</p>
  </article>`).join("");
 }
 
@@ -199,6 +389,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const problem=validatePhotos(files);
  if(problem){msg.textContent=problem;return;}
 
+ // Создаём длинный случайный секретный код для владельца заявки
+ const ownerCode=crypto.randomUUID().replace(/-/g,"")+crypto.randomUUID().replace(/-/g,"");
+
  const order={
   title:document.getElementById("title").value.trim(),
   category:document.getElementById("category").value,
@@ -207,6 +400,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   description:document.getElementById("description").value.trim(),
   phone:document.getElementById("phone").value.trim(),
   author:document.getElementById("author").value.trim()||"Заказчик",
+  owner_code:ownerCode,
   status:"open"
  };
 
@@ -222,9 +416,26 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
 
   this.reset();
   photoPreview.innerHTML="";
-  msg.textContent="Заказ успешно опубликован!";
+
+  msg.innerHTML=`
+   <div class="owner-code">
+    <strong>Заказ успешно опубликован!</strong>
+    <p>Ваш личный код для просмотра откликов. Обязательно сохраните его — повторно показать этот код мы не сможем.</p>
+    <strong id="newOwnerCode">${ownerCode}</strong>
+    <button class="btn secondary" type="button" id="copyOwnerCode">Скопировать код</button>
+   </div>
+  `;
+
+  document.getElementById("copyOwnerCode").addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(ownerCode);
+    document.getElementById("copyOwnerCode").textContent="Код скопирован!";
+   }catch(err){
+    document.getElementById("copyOwnerCode").textContent="Выделите и скопируйте код вручную";
+   }
+  });
+
   await renderOrders();
-  document.getElementById("orders").scrollIntoView({behavior:"smooth"});
 
  }catch(error){
   console.error(error);
@@ -235,7 +446,73 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  }
 });
 
+// Поиск личного заказа и его откликов
+document.getElementById("findMyOrder").addEventListener("click",async()=>{
+ const input=document.getElementById("ownerCodeInput");
+ const result=document.getElementById("myOrderResult");
+ const button=document.getElementById("findMyOrder");
+ const code=input.value.trim();
 
+ if(!code){
+  result.textContent="Введите личный код.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Ищем заказ...";
+ result.textContent="";
+
+ try{
+  const {data,error}=await db.rpc("get_my_order_by_code",{p_code:code});
+  if(error)throw error;
+
+  if(!data||!data.order){
+   result.innerHTML='<p class="sub">Заказ не найден. Проверьте правильность личного кода.</p>';
+   return;
+  }
+
+  const order=data.order;
+  const responses=Array.isArray(data.responses)?data.responses:[];
+
+  let html=`
+   <div class="panel">
+    <span class="tag">${escapeHTML(order.category)}</span>
+    <span class="tag">📍 ${escapeHTML(order.city)}</span>
+    <h3>${escapeHTML(order.title)}</h3>
+    <p>${escapeHTML(order.description)}</p>
+    <div class="price">${order.budget?Number(order.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+    <p>Статус: ${escapeHTML(order.status)}</p>
+    <h3>Отклики сварщиков (${responses.length})</h3>
+  `;
+
+  if(!responses.length){
+   html+='<p class="sub">Пока никто не откликнулся. Загляните позже.</p>';
+  }else{
+   responses.forEach(r=>{
+    const digits=String(r.worker_phone||"").replace(/\D/g,"");
+    const whatsapp=digits?`https://wa.me/${digits}`:"";
+    html+=`
+     <div class="response-card">
+      <strong>${escapeHTML(r.worker_name||"Сварщик")}</strong>
+      <p>${escapeHTML(r.worker_phone||"Телефон не указан")}</p>
+      <p>${escapeHTML(r.message||"Без сообщения")}</p>
+      ${whatsapp?`<a class="btn secondary" style="display:inline-block;text-decoration:none;margin-top:8px" href="${whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:""}
+     </div>
+    `;
+   });
+  }
+
+  html+="</div>";
+  result.innerHTML=html;
+
+ }catch(error){
+  console.error(error);
+  result.textContent="Не удалось загрузить заказ. Попробуйте ещё раз.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Найти мой заказ";
+ }
+});
 
 async function loadAdminOrders(){
  const target=document.getElementById("adminOrders");
@@ -258,15 +535,15 @@ async function loadAdminOrders(){
 
  target.innerHTML=data.map(o=>`
  <article class="panel order">
- <span class="tag">${escapeHTML(o.status)}</span>
- <h3>${escapeHTML(o.title)}</h3>
- <p>${escapeHTML(o.city)} · ${escapeHTML(o.category)}</p>
- <p>${escapeHTML(o.description)}</p>
- ${photosHTML(o.photos)}
- <div class="admin-actions">
- <button class="btn secondary" type="button" data-toggle="${o.id}" data-status="${escapeHTML(o.status)}">${o.status==="open"?"Скрыть":"Опубликовать"}</button>
- <button class="btn secondary" type="button" data-delete="${o.id}">Удалить</button>
- </div>
+  <span class="tag">${escapeHTML(o.status)}</span>
+  <h3>${escapeHTML(o.title)}</h3>
+  <p>${escapeHTML(o.city)} · ${escapeHTML(o.category)}</p>
+  <p>${escapeHTML(o.description)}</p>
+  ${photosHTML(o.photos)}
+  <div class="admin-actions">
+   <button class="btn secondary" type="button" data-toggle="${o.id}" data-status="${escapeHTML(o.status)}">${o.status==="open"?"Скрыть":"Опубликовать"}</button>
+   <button class="btn secondary" type="button" data-delete="${o.id}">Удалить</button>
+  </div>
  </article>`).join("");
 
  target.querySelectorAll("[data-toggle]").forEach(button=>
@@ -331,14 +608,13 @@ document.getElementById("adminLogout").addEventListener("click",async()=>{
  document.getElementById("adminMessage").textContent="Вы вышли из панели.";
 });
 
-renderOrders();
 // Окно заказа и отклик сварщика
-let selectedOrderId = null;
+let selectedOrderId=null;
 
-const orderModal = document.createElement("div");
-orderModal.id = "orderModal";
-orderModal.style.cssText = "display:none;position:fixed;inset:0;z-index:1000;background:#000b;padding:18px;overflow:auto;";
-orderModal.innerHTML = `
+const orderModal=document.createElement("div");
+orderModal.id="orderModal";
+orderModal.style.cssText="display:none;position:fixed;inset:0;z-index:1000;background:#000b;padding:18px;overflow:auto;";
+orderModal.innerHTML=`
  <div style="max-width:600px;margin:35px auto;background:#131d2a;border:1px solid #263447;border-radius:16px;padding:20px;color:white">
   <button type="button" id="closeOrderModal" class="btn secondary" style="float:right">Закрыть ✕</button>
   <div id="orderDetails" style="clear:both;padding-top:12px"></div>
@@ -353,155 +629,145 @@ orderModal.innerHTML = `
  </div>`;
 document.body.appendChild(orderModal);
 
-document.getElementById("closeOrderModal").onclick = () => {
- orderModal.style.display = "none";
+document.getElementById("closeOrderModal").onclick=()=>{
+ orderModal.style.display="none";
 };
 
-orderModal.addEventListener("click", e => {
- if (e.target === orderModal) orderModal.style.display = "none";
+orderModal.addEventListener("click",e=>{
+ if(e.target===orderModal)orderModal.style.display="none";
 });
 
-// После отображения заказов делаем карточки открываемыми
-const originalRenderOrders = renderOrders;
+// Делаем карточки заказов открываемыми
+const originalRenderOrders=renderOrders;
 
-renderOrders = async function() {
+renderOrders=async function(){
  await originalRenderOrders();
 
- const all = await getOrders();
- if (!all) return;
+ const all=await getOrders();
+ if(!all)return;
 
- const search = document.getElementById("search").value.toLowerCase();
- const city = document.getElementById("cityFilter").value;
- const filtered = all.filter(o =>
-  (o.title + " " + o.description + " " + o.category + " " + o.city).toLowerCase().includes(search)
-  && (!city || o.city === city)
+ const search=document.getElementById("search").value.toLowerCase();
+ const city=document.getElementById("cityFilter").value;
+ const filtered=all.filter(o=>
+  (o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search)
+  &&(!city||o.city===city)
  );
 
- const cards = document.querySelectorAll("#orderList .order");
+ const cards=document.querySelectorAll("#orderList .order");
 
- cards.forEach((card, index) => {
-  const order = filtered[index];
-  if (!order) return;
+ cards.forEach((card,index)=>{
+  const order=filtered[index];
+  if(!order)return;
 
-  card.style.cursor = "pointer";
-  card.onclick = () => {
-   selectedOrderId = order.id;
+  card.style.cursor="pointer";
+  card.onclick=()=>{
+   selectedOrderId=order.id;
 
-   document.getElementById("orderDetails").innerHTML = `
+   document.getElementById("orderDetails").innerHTML=`
     <span class="tag">${escapeHTML(order.category)}</span>
     <span class="tag">📍 ${escapeHTML(order.city)}</span>
     <h2>${escapeHTML(order.title)}</h2>
     <p>${escapeHTML(order.description)}</p>
     ${photosHTML(order.photos)}
-    <div class="price">${order.budget ? Number(order.budget).toLocaleString("ru-RU") + " ₸" : "Договорная цена"}</div>
-    <p>${escapeHTML(order.author || "Заказчик")}</p>
+    <div class="price">${order.budget?Number(order.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+    <p>${escapeHTML(order.author||"Заказчик")}</p>
    `;
 
-   document.getElementById("responseMessage").textContent = "";
+   document.getElementById("responseMessage").textContent="";
    document.getElementById("responseForm").reset();
-   orderModal.style.display = "block";
+   orderModal.style.display="block";
   };
 
-  // Нажатие на фото открывает фото, а не окно заказа
-  card.querySelectorAll("a").forEach(link => {
-   link.addEventListener("click", e => e.stopPropagation());
+  card.querySelectorAll("a").forEach(link=>{
+   link.addEventListener("click",e=>e.stopPropagation());
   });
  });
 };
 
-// Сохранение отклика в Supabase
-document.getElementById("responseForm").addEventListener("submit", async e => {
+// Сохранение отклика сварщика
+document.getElementById("responseForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
- const button = document.getElementById("responseButton");
- const message = document.getElementById("responseMessage");
+ const button=document.getElementById("responseButton");
+ const message=document.getElementById("responseMessage");
+ if(!selectedOrderId)return;
 
- if (!selectedOrderId) return;
+ button.disabled=true;
+ button.textContent="Отправляем...";
+ message.textContent="";
 
- button.disabled = true;
- button.textContent = "Отправляем...";
- message.textContent = "";
-
- const response = {
-  order_id: selectedOrderId,
-  worker_name: document.getElementById("workerName").value.trim(),
-  worker_phone: document.getElementById("workerPhone").value.trim(),
-  message: document.getElementById("workerMessage").value.trim()
+ const response={
+  order_id:selectedOrderId,
+  worker_name:document.getElementById("workerName").value.trim(),
+  worker_phone:document.getElementById("workerPhone").value.trim(),
+  message:document.getElementById("workerMessage").value.trim()
  };
 
- const { error } = await db.from("order_responses").insert(response);
+ const {error}=await db.from("order_responses").insert(response);
 
- if (error) {
+ if(error){
   console.error(error);
-  message.textContent = "Не удалось отправить. Попробуйте ещё раз.";
- } else {
-  message.textContent = "Отклик отправлен!";
+  message.textContent="Не удалось отправить. Попробуйте ещё раз.";
+ }else{
+  message.textContent="Отклик отправлен!";
   document.getElementById("responseForm").reset();
  }
 
- button.disabled = false;
- button.textContent = "Отправить отклик";
-});// Загрузка откликов в панели владельца
-async function loadOrderResponses(orderId) {
-  const { data, error } = await db
-    .from("order_responses")
-    .select("id,worker_name,worker_phone,message,created_at")
-    .eq("order_id", orderId)
-    .order("created_at", { ascending: false });
+ button.disabled=false;
+ button.textContent="Отправить отклик";
+});
 
-  if (error) {
-    console.error(error);
-    return '<p class="sub">Не удалось загрузить отклики.</p>';
-  }
+// Отклики в панели владельца
+async function loadOrderResponses(orderId){
+ const {data,error}=await db.from("order_responses")
+  .select("id,worker_name,worker_phone,message,created_at")
+  .eq("order_id",orderId)
+  .order("created_at",{ascending:false});
 
-  if (!data || !data.length) {
-    return '<p class="sub">Пока откликов нет.</p>';
-  }
+ if(error){
+  console.error(error);
+  return '<p class="sub">Не удалось загрузить отклики.</p>';
+ }
 
-  return data.map(r => {
-    const digits = String(r.worker_phone || "").replace(/\D/g, "");
-    const whatsapp = digits
-      ? `https://wa.me/${digits}`
-      : "";
+ if(!data||!data.length)return '<p class="sub">Пока откликов нет.</p>';
 
-    return `
-      <div class="panel" style="margin:10px 0">
-        <strong>${escapeHTML(r.worker_name)}</strong>
-        <p>${escapeHTML(r.worker_phone)}</p>
-        <p>${escapeHTML(r.message || "Без сообщения")}</p>
-        ${whatsapp ? `
-          <a class="btn secondary"
-             style="display:inline-block;text-decoration:none"
-             href="${whatsapp}"
-             target="_blank"
-             rel="noopener">Написать в WhatsApp</a>
-        ` : ""}
-      </div>
-    `;
-  }).join("");
-}// Показываем отклики под каждым заказом в панели владельца
-const originalLoadAdminOrders = loadAdminOrders;
+ return data.map(r=>{
+  const digits=String(r.worker_phone||"").replace(/\D/g,"");
+  const whatsapp=digits?`https://wa.me/${digits}`:"";
 
-loadAdminOrders = async function() {
-  await originalLoadAdminOrders();
+  return `
+   <div class="response-card">
+    <strong>${escapeHTML(r.worker_name)}</strong>
+    <p>${escapeHTML(r.worker_phone)}</p>
+    <p>${escapeHTML(r.message||"Без сообщения")}</p>
+    ${whatsapp?`<a class="btn secondary" style="display:inline-block;text-decoration:none" href="${whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:""}
+   </div>
+  `;
+ }).join("");
+}
 
-  const { data, error } = await db
-    .from("orders")
-    .select("id")
-    .order("created_at", { ascending: false });
+const originalLoadAdminOrders=loadAdminOrders;
 
-  if (error || !data) return;
+loadAdminOrders=async function(){
+ await originalLoadAdminOrders();
 
-  const cards = document.querySelectorAll("#adminOrders .order");
+ const {data,error}=await db.from("orders")
+  .select("id")
+  .order("created_at",{ascending:false});
 
-  for (let i = 0; i < cards.length && i < data.length; i++) {
-    const block = document.createElement("div");
-    block.style.marginTop = "15px";
-    block.innerHTML = "<h3>Отклики сварщиков</h3>" +
-      await loadOrderResponses(data[i].id);
+ if(error||!data)return;
 
-    cards[i].appendChild(block);
-  }
-};renderOrders();</script>
+ const cards=document.querySelectorAll("#adminOrders .order");
+
+ for(let i=0;i<cards.length&&i<data.length;i++){
+  const block=document.createElement("div");
+  block.style.marginTop="15px";
+  block.innerHTML="<h3>Отклики сварщиков</h3>"+await loadOrderResponses(data[i].id);
+  cards[i].appendChild(block);
+ }
+};
+
+renderOrders();
+</script>
 </body>
 </html>
