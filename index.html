@@ -431,6 +431,67 @@ document.getElementById("responseForm").addEventListener("submit", async e => {
 
  button.disabled = false;
  button.textContent = "Отправить отклик";
-});renderOrders();</script>
+});// Загрузка откликов в панели владельца
+async function loadOrderResponses(orderId) {
+  const { data, error } = await db
+    .from("order_responses")
+    .select("id,worker_name,worker_phone,message,created_at")
+    .eq("order_id", orderId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    return '<p class="sub">Не удалось загрузить отклики.</p>';
+  }
+
+  if (!data || !data.length) {
+    return '<p class="sub">Пока откликов нет.</p>';
+  }
+
+  return data.map(r => {
+    const digits = String(r.worker_phone || "").replace(/\D/g, "");
+    const whatsapp = digits
+      ? `https://wa.me/${digits}`
+      : "";
+
+    return `
+      <div class="panel" style="margin:10px 0">
+        <strong>${escapeHTML(r.worker_name)}</strong>
+        <p>${escapeHTML(r.worker_phone)}</p>
+        <p>${escapeHTML(r.message || "Без сообщения")}</p>
+        ${whatsapp ? `
+          <a class="btn secondary"
+             style="display:inline-block;text-decoration:none"
+             href="${whatsapp}"
+             target="_blank"
+             rel="noopener">Написать в WhatsApp</a>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}// Показываем отклики под каждым заказом в панели владельца
+const originalLoadAdminOrders = loadAdminOrders;
+
+loadAdminOrders = async function() {
+  await originalLoadAdminOrders();
+
+  const { data, error } = await db
+    .from("orders")
+    .select("id")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return;
+
+  const cards = document.querySelectorAll("#adminOrders .order");
+
+  for (let i = 0; i < cards.length && i < data.length; i++) {
+    const block = document.createElement("div");
+    block.style.marginTop = "15px";
+    block.innerHTML = "<h3>Отклики сварщиков</h3>" +
+      await loadOrderResponses(data[i].id);
+
+    cards[i].appendChild(block);
+  }
+};renderOrders();</script>
 </body>
 </html>
