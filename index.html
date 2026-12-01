@@ -3,74 +3,78 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101820">
-<title>WELD PRO KZ — Платформа сварочных услуг</title>
+<title>WELD PRO KZ — Сварочные услуги Казахстана</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --bg:#0c1218;--panel:#141e27;--panel2:#1b2934;
- --text:#f4f7fa;--muted:#91a1af;--accent:#ff9f24;
- --line:#293946;--green:#38c98b;--red:#ff6262;
+  --bg:#0b1117;--panel:#141f29;--panel2:#1b2a36;
+  --text:#f4f7fa;--muted:#9aabb9;--line:#293b49;
+  --accent:#ff9e27;--green:#39c98b;--red:#ff6868;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#101820ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+header{position:sticky;top:0;z-index:20;background:#101820ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:21px;font-weight:950;letter-spacing:-1px;white-space:nowrap}
 .logo span{color:var(--accent)}
 .navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}
 .navlinks a:hover{color:var(--accent)}
-.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:750;background:var(--accent);color:#171717;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--accent);color:#171717;transition:.2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .btn.small{padding:9px 13px;font-size:13px}
-.hero{padding:75px 0 65px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:440px;height:440px;right:-140px;top:-160px;background:radial-gradient(circle,#ff9f2422,transparent 70%);pointer-events:none}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;max-width:790px;margin:18px 0}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{padding:76px 0 65px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:500px;height:500px;right:-150px;top:-190px;background:radial-gradient(circle,#ff9e2725,transparent 70%);pointer-events:none}
+.eyebrow{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(39px,7vw,74px);line-height:1.02;letter-spacing:-3px;max-width:800px;margin:19px 0}
 .hero h1 span{color:var(--accent)}
-.hero p{max-width:570px;color:var(--muted);font-size:17px}
+.hero p{max-width:590px;color:var(--muted);font-size:17px}
 .heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:48px;max-width:650px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
-.stat strong{display:block;font-size:24px;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px;max-width:680px}
+.stat{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.stat strong{display:block;font-size:25px;color:var(--accent)}
 .stat span{font-size:12px;color:var(--muted)}
 section{padding:48px 0}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
 .sectionhead h2{font-size:29px;letter-spacing:-1px}
-.sectionhead p{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0}
-.card h3{font-size:18px;margin:12px 0 6px}
-.card p{color:var(--muted);font-size:14px}
-.cardicon{width:45px;height:45px;display:grid;place-items:center;background:#ff9f2418;border-radius:13px;font-size:23px}
-.tag{display:inline-block;background:#ff9f241b;color:var(--accent);padding:5px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.sectionhead p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card,.ordercard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}
+.card h3,.ordercard h3{font-size:18px;margin:10px 0 6px}
+.card p,.ordercard p{color:var(--muted);font-size:13px;margin:5px 0;overflow-wrap:anywhere}
+.cardicon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#ff9e2719;font-size:23px}
 .orderlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.ordercard{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px}
-.ordercard h3{margin:10px 0 5px}
-.ordercard p{font-size:13px;color:var(--muted);margin:4px 0}
-.price{font-size:20px;font-weight:850;color:var(--accent);margin-top:13px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-input,textarea,select{width:100%;background:#0e171e;color:white;border:1px solid var(--line);border-radius:11px;padding:13px;outline:none}
+.tag{display:inline-block;padding:5px 10px;border-radius:30px;background:#ff9e271c;color:var(--accent);font-size:11px;font-weight:850}
+.price{font-size:21px;font-weight:900;color:var(--accent);margin-top:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.filters input{flex:2;min-width:190px}
+.filters select{flex:1;min-width:140px}
+input,textarea,select{width:100%;background:#0d171f;color:white;border:1px solid var(--line);border-radius:11px;padding:13px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:105px;resize:vertical}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.notice{padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;margin:15px 0}
+.empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
+.notice{padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
-.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;width:min(480px,100%);max-height:90vh;overflow:auto}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close{background:transparent;color:white;border:0;font-size:25px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:13px 20px;border-radius:12px;z-index:100;display:none;border:1px solid var(--line);max-width:90%;text-align:center}
+.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:23px;width:min(490px,100%);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.modalhead h2{font-size:21px}
+.close{background:none;border:0;color:white;font-size:27px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:13px 19px;border-radius:12px;z-index:100;display:none;border:1px solid var(--line);max-width:92%;width:max-content;text-align:center;font-size:14px}
+.profilebar{display:none;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:15px;margin:15px 0}
+.profilebar.show{display:block}
 @media(max-width:760px){
  .navlinks{display:none}
  .grid{grid-template-columns:1fr 1fr}
@@ -80,41 +84,44 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 }
 @media(max-width:460px){
  .grid{grid-template-columns:1fr}
+ .nav{height:62px}
  .stats{gap:7px}
  .stat{padding:12px}
  .stat strong{font-size:20px}
+ .stat span{font-size:10px}
  .sectionhead h2{font-size:24px}
- .nav{height:64px}
+ .hero p{font-size:15px}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="container nav">
   <a href="#" class="logo">WELD <span>PRO</span> KZ</a>
   <nav class="navlinks">
-   <a href="#services">Услуги</a>
+   <a href="#services">Возможности</a>
    <a href="#orders">Заказы</a>
    <a href="#welders">Мастера</a>
    <a href="#about">О проекте</a>
   </nav>
-  <button class="btn small" onclick="openAuth()">Войти</button>
+  <button id="accountButton" class="btn small" onclick="openAuth()">Войти</button>
  </div>
 </header>
 
 <main>
 <section class="hero">
  <div class="container">
-  <div class="eyebrow">Единая платформа сварочных услуг Казахстана</div>
-  <h1>Сварка начинается<br>с <span>правильного</span> выбора.</h1>
-  <p>Находите заказы, выбирайте мастеров и развивайте свой бизнес. Всё для сварки — на одной платформе.</p>
+  <div class="eyebrow">Платформа сварочных услуг Казахстана</div>
+  <h1>Работа находит<br><span>своего мастера.</span></h1>
+  <p>Создаём единое пространство для заказчиков, сварщиков и профессиональных бригад. Размещайте заказы, находите работу и развивайте своё дело.</p>
   <div class="heroactions">
-   <button class="btn" onclick="openOrder()">+ Разместить заказ</button>
-   <a href="#orders" class="btn secondary">Найти заказ</a>
+   <button class="btn" onclick="openOrder()">＋ Разместить заказ</button>
+   <a class="btn secondary" href="#orders">Найти работу</a>
   </div>
   <div class="stats">
-   <div class="stat"><strong id="statOrders">0</strong><span>Заказов на платформе</span></div>
-   <div class="stat"><strong id="statWelders">0</strong><span>Профилей мастеров</span></div>
+   <div class="stat"><strong id="statOrders">—</strong><span>Заказов</span></div>
+   <div class="stat"><strong id="statWelders">—</strong><span>Мастеров</span></div>
    <div class="stat"><strong>24/7</strong><span>Доступ к платформе</span></div>
   </div>
  </div>
@@ -122,14 +129,14 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 
 <section id="services">
  <div class="container">
-  <div class="sectionhead"><div><div class="eyebrow">Возможности</div><h2>Всё для вашей работы</h2></div></div>
+  <div class="sectionhead"><div><div class="eyebrow">Возможности</div><h2>Одна платформа — много возможностей</h2></div></div>
   <div class="grid">
    <article class="card"><div class="cardicon">📋</div><h3>Заказы</h3><p>Публикуйте задачи и находите исполнителей в своём городе.</p></article>
-   <article class="card"><div class="cardicon">🧑‍🏭</div><h3>Мастера</h3><p>Создавайте профили, показывайте опыт и находите клиентов.</p></article>
-   <article class="card"><div class="cardicon">📸</div><h3>Портфолио</h3><p>Показывайте фотографии выполненных работ.</p></article>
-   <article class="card"><div class="cardicon">📍</div><h3>Весь Казахстан</h3><p>Поиск заказов и мастеров по городам страны.</p></article>
-   <article class="card"><div class="cardicon">🤝</div><h3>Сотрудничество</h3><p>Заказчики и сварщики напрямую находят друг друга.</p></article>
-   <article class="card"><div class="cardicon">🚀</div><h3>Развитие</h3><p>Новые возможности для профессионалов и бизнеса.</p></article>
+   <article class="card"><div class="cardicon">🧑‍🏭</div><h3>Мастера</h3><p>Создавайте профиль, рассказывайте об опыте и специализации.</p></article>
+   <article class="card"><div class="cardicon">🤝</div><h3>Отклики</h3><p>Сварщики откликаются на работу, заказчик выбирает исполнителя.</p></article>
+   <article class="card"><div class="cardicon">📍</div><h3>Весь Казахстан</h3><p>Находите предложения и специалистов по городам.</p></article>
+   <article class="card"><div class="cardicon">💬</div><h3>WhatsApp</h3><p>Связывайтесь напрямую после выбора исполнителя.</p></article>
+   <article class="card"><div class="cardicon">🚀</div><h3>Развитие</h3><p>Новые возможности для частных мастеров и бизнеса.</p></article>
   </div>
  </div>
 </section>
@@ -137,13 +144,13 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 <section id="orders">
  <div class="container">
   <div class="sectionhead">
-   <div><div class="eyebrow">Актуальные предложения</div><h2>Последние заказы</h2><p>Новые возможности для сварщиков</p></div>
-   <button class="btn small" onclick="openOrder()">+ Заказ</button>
+   <div><div class="eyebrow">Работа для специалистов</div><h2>Свежие заказы</h2><p>Выбирай подходящую работу</p></div>
+   <button class="btn small" onclick="openOrder()">＋ Заказ</button>
   </div>
   <div class="filters">
-   <input id="orderSearch" placeholder="Поиск по заказам и городу..." oninput="renderOrders()">
+   <input id="orderSearch" placeholder="Поиск по заказам..." oninput="renderOrders()">
    <select id="cityFilter" onchange="renderOrders()">
-    <option value="">Все города</option>
+    <option value="">Все районы / города</option>
     <option>Астана</option><option>Алматы</option><option>Шымкент</option>
     <option>Караганда</option><option>Актобе</option><option>Другой город</option>
    </select>
@@ -155,8 +162,8 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 <section id="welders">
  <div class="container">
   <div class="sectionhead">
-   <div><div class="eyebrow">Профессионалы</div><h2>Наши мастера</h2><p>Специалисты сварочного дела</p></div>
-   <button class="btn small" onclick="openWelder()">Создать профиль</button>
+   <div><div class="eyebrow">Профессионалы</div><h2>Мастера платформы</h2><p>Специалисты сварочного дела</p></div>
+   <button class="btn small" onclick="openWelder()">＋ Мой профиль</button>
   </div>
   <div id="welderList" class="grid"><div class="empty">Загружаем мастеров...</div></div>
  </div>
@@ -166,34 +173,57 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
  <div class="container">
   <div class="sectionhead"><div><div class="eyebrow">Наша миссия</div><h2>WELD PRO KZ</h2></div></div>
   <div class="card">
-   <h3>Создаём рынок сварочных услуг Казахстана</h3>
-   <p>Наша цель — объединить заказчиков, частных мастеров и профессиональные бригады. Прозрачные предложения, удобный поиск и новые возможности для каждого участника.</p>
+   <h3>Объединяем рынок сварочных услуг Казахстана</h3>
+   <p>Наша цель — помочь заказчикам находить мастеров, а сварщикам — получать новые заказы и развивать профессиональное дело.</p>
    <div class="notice">На старте размещение заказов и создание профилей планируется бесплатным.</div>
   </div>
  </div>
 </section>
+
+<section id="profileSection" style="display:none">
+ <div class="container">
+  <div class="sectionhead"><div><div class="eyebrow">Личный кабинет</div><h2>Мой аккаунт</h2></div></div>
+  <div class="profilebar show" id="profileInfo"></div>
+  <div class="actions"><button class="btn secondary" onclick="signOut()">Выйти из аккаунта</button></div>
+ </div>
+</section>
+
+<section id="adminPanel" style="display:none">
+ <div class="container">
+  <div class="sectionhead"><div><div class="eyebrow">Управление</div><h2>Административная панель</h2></div></div>
+  <div class="grid">
+   <div class="card"><h3>Заказы</h3><strong id="adminOrders">0</strong></div>
+   <div class="card"><h3>Мастера</h3><strong id="adminWelders">0</strong></div>
+   <div class="card"><h3>Статус</h3><strong>Администратор</strong></div>
+  </div>
+  <div class="notice">Административный доступ определяется таблицей admins в Supabase.</div>
+ </div>
+</section>
 </main>
+
 <footer><div class="container">© 2026 WELD PRO KZ · Платформа сварочных услуг Казахстана</div></footer>
 
 <div class="modal" id="authModal">
  <div class="modalbox">
-  <div class="modalhead"><h2>Вход / Регистрация</h2><button class="close" onclick="closeModal('authModal')">×</button></div>
+  <div class="modalhead"><h2>Вход и регистрация</h2><button class="close" onclick="closeModal('authModal')">×</button></div>
   <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="example@email.com"></div>
   <div class="field"><label>Пароль</label><input id="authPassword" type="password" placeholder="Минимум 6 символов"></div>
-  <div class="actions"><button class="btn" onclick="signIn()">Войти</button><button class="btn secondary" onclick="signUp()">Регистрация</button></div>
-  <div class="notice" id="authMessage">Для регистрации потребуется подтверждение email, если оно включено в Supabase.</div>
+  <div class="actions">
+   <button class="btn" onclick="signIn()">Войти</button>
+   <button class="btn secondary" onclick="signUp()">Регистрация</button>
+  </div>
+  <div class="notice" id="authMessage">После регистрации проверь почту, если подтверждение email включено.</div>
  </div>
 </div>
 
 <div class="modal" id="orderModal">
  <div class="modalbox">
-  <div class="modalhead"><h2>Новый заказ</h2><button class="close" onclick="closeModal('orderModal')">×</button></div>
-  <div class="field"><label>Название работы</label><input id="orderTitle" placeholder="Например, сварить ворота"></div>
-  <div class="field"><label>Описание</label><textarea id="orderDescription" placeholder="Опишите задачу, размеры и материалы"></textarea></div>
-  <div class="field"><label>Город</label><input id="orderCity" placeholder="Астана"></div>
-  <div class="field"><label>Адрес или район</label><input id="orderAddress" placeholder="Район, улица (необязательно)"></div>
-  <div class="field"><label>Бюджет, ₸</label><input id="orderBudget" type="number" min="0" placeholder="50000"></div>
-  <div class="actions"><button class="btn" onclick="createOrder()">Опубликовать заказ</button></div>
+  <div class="modalhead"><h2>Разместить заказ</h2><button class="close" onclick="closeModal('orderModal')">×</button></div>
+  <div class="field"><label>Что нужно сделать?</label><input id="orderCategory" placeholder="Например: ворота, навес, лестница"></div>
+  <div class="field"><label>Город или район</label><input id="orderDistrict" placeholder="Астана, район Есиль"></div>
+  <div class="field"><label>Описание работы</label><textarea id="orderDescription" placeholder="Размеры, материал, сроки и другие детали"></textarea></div>
+  <div class="field"><label>Бюджет, тенге</label><input id="orderBudget" type="number" min="0" placeholder="Например: 50000"></div>
+  <div class="actions"><button class="btn" onclick="createOrder()">Опубликовать</button></div>
  </div>
 </div>
 
@@ -201,10 +231,10 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
  <div class="modalbox">
   <div class="modalhead"><h2>Профиль сварщика</h2><button class="close" onclick="closeModal('welderModal')">×</button></div>
   <div class="field"><label>Имя</label><input id="welderName" placeholder="Ваше имя"></div>
-  <div class="field"><label>Телефон</label><input id="welderPhone" placeholder="+7 7XX XXX XX XX"></div>
+  <div class="field"><label>Телефон WhatsApp</label><input id="welderPhone" placeholder="+7 7XX XXX XX XX"></div>
   <div class="field"><label>Город</label><input id="welderCity" placeholder="Астана"></div>
   <div class="field"><label>Опыт работы</label><input id="welderExperience" placeholder="Например, 5 лет"></div>
-  <div class="field"><label>О себе и специализация</label><textarea id="welderDescription" placeholder="Опишите ваши навыки"></textarea></div>
+  <div class="field"><label>О себе и специализация</label><textarea id="welderDescription" placeholder="Какие работы выполняете?"></textarea></div>
   <div class="actions"><button class="btn" onclick="createWelder()">Сохранить профиль</button></div>
  </div>
 </div>
@@ -214,359 +244,339 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-s
 <script>
 const SUPABASE_URL = "https://bpozmwdoexotbpjscxeq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3Tuqp2HBafeehaT4GMGLVw_cNrBMj53";
-
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let isAdmin = false;
+let allOrders = [];
+let allWelders = [];
 
 const $ = id => document.getElementById(id);
 
-function escapeHTML(value) {
+function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function toast(message) {
- const el = $("toast");
- el.textContent = message;
- el.style.display = "block";
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
  clearTimeout(window.toastTimer);
- window.toastTimer = setTimeout(() => el.style.display = "none", 3500);
+ window.toastTimer=setTimeout(()=>el.style.display="none",4000);
 }
 
-function openAuth() { $("authModal").classList.add("show"); }
-function openOrder() {
- if (!currentUser) return openAuth();
+function openAuth(){ $("authModal").classList.add("show"); }
+function closeModal(id){ $(id).classList.remove("show"); }
+
+function openOrder(){
+ if(!currentUser){openAuth();return;}
  $("orderModal").classList.add("show");
 }
-function openWelder() {
- if (!currentUser) return openAuth();
+
+function openWelder(){
+ if(!currentUser){openAuth();return;}
  $("welderModal").classList.add("show");
 }
-function closeModal(id) { $(id).classList.remove("show"); }
 
-async function signUp() {
- const email = $("authEmail").value.trim();
- const password = $("authPassword").value;
-
- if (!email || password.length < 6) {
-  return toast("Укажи email и пароль минимум из 6 символов");
+function updateHeader(){
+ const button=$("accountButton");
+ if(!button)return;
+ if(currentUser){
+  button.textContent="Мой аккаунт";
+  button.onclick=()=>{
+   $("profileSection").style.display="block";
+   $("profileInfo").textContent="Вы вошли как "+currentUser.email;
+   $("profileSection").scrollIntoView({behavior:"smooth"});
+  };
+ }else{
+  button.textContent="Войти";
+  button.onclick=openAuth;
  }
-
- const { error } = await sb.auth.signUp({ email, password });
-
- if (error) return toast(error.message);
-
- $("authMessage").textContent =
-  "Регистрация отправлена. Проверь почту для подтверждения, если оно требуется.";
- toast("Проверь свою электронную почту");
+ $("profileSection").style.display=currentUser?"block":"none";
+ if(currentUser)$("profileInfo").textContent="Вы вошли как "+currentUser.email;
 }
 
-async function signIn() {
- const email = $("authEmail").value.trim();
- const password = $("authPassword").value;
+async function signUp(){
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+ if(!email||password.length<6)return toast("Укажи email и пароль минимум из 6 символов");
+ const {data,error}=await sb.auth.signUp({email,password});
+ if(error)return toast(error.message);
+ $("authMessage").textContent="Регистрация отправлена. Проверь почту для подтверждения, если оно требуется.";
+ toast(data.session?"Аккаунт создан!":"Проверь электронную почту");
+ if(data.session){currentUser=data.user;closeModal("authModal");await refreshUser();}
+}
 
- const { data, error } = await sb.auth.signInWithPassword({
-  email, password
- });
-
- if (error) return toast(error.message);
-
- currentUser = data.user;
+async function signIn(){
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+ if(!email||!password)return toast("Введи email и пароль");
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error)return toast(error.message);
+ currentUser=data.user;
  closeModal("authModal");
  await refreshUser();
- toast("Вы успешно вошли!");
+ toast("Ты успешно вошёл!");
 }
 
-async function signOut() {
- await sb.auth.signOut();
- currentUser = null;
- isAdmin = false;
- location.reload();
-}
-
-async function refreshUser() {
- const { data } = await sb.auth.getUser();
- currentUser = data.user || null;
- isAdmin = false;
-
- if (currentUser) {
-  const { data: admin } = await sb
-   .from("admins")
-   .select("id")
-   .eq("user_id", currentUser.id)
-   .maybeSingle();
-
-  isAdmin = !!admin;
- }
-
+async function signOut(){
+ const {error}=await sb.auth.signOut();
+ if(error)return toast(error.message);
+ currentUser=null;
+ isAdmin=false;
  updateHeader();
- if (isAdmin) showAdminButton();
+ $("adminPanel").style.display="none";
+ toast("Ты вышел из аккаунта");
 }
 
-function updateHeader() {
- const nav = document.querySelector(".nav");
- let button = $("accountButton");
-
- if (!button) {
-  button = document.createElement("button");
-  button.id = "accountButton";
-  button.className = "btn small";
-  nav.appendChild(button);
+async function refreshUser(){
+ const {data}=await sb.auth.getUser();
+ currentUser=data.user||null;
+ isAdmin=false;
+ if(currentUser){
+  const {data:admin}=await sb.from("admins").select("id").eq("user_id",currentUser.id).maybeSingle();
+  isAdmin=!!admin;
  }
-
- if (currentUser) {
-  button.textContent = "Выйти";
-  button.onclick = signOut;
- } else {
-  button.textContent = "Войти";
-  button.onclick = openAuth;
+ updateHeader();
+ $("adminPanel").style.display=isAdmin?"block":"none";
+ if(isAdmin){
+  $("adminOrders").textContent=allOrders.length;
+  $("adminWelders").textContent=allWelders.length;
  }
 }
 
-function showAdminButton() {
- const nav = document.querySelector(".nav");
- if ($("adminButton")) return;
-
- const button = document.createElement("button");
- button.id = "adminButton";
- button.className = "btn small secondary";
- button.textContent = "Админ";
- button.onclick = openAdmin;
- nav.appendChild(button);
-}
-
-async function loadOrders() {
- const { data, error } = await sb
-  .from("orders")
-  .select("*")
-  .order("created_at", { ascending: false })
-  .limit(100);
-
- if (error) {
-  $("orderList").innerHTML =
-   '<div class="empty">Не удалось загрузить заказы. Проверь настройки доступа Supabase.</div>';
+async function loadOrders(){
+ const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){
+  $("orderList").innerHTML='<div class="empty">Не удалось загрузить заказы: '+escapeHTML(error.message)+'</div>';
   console.error(error);
   return;
  }
-
- window.allOrders = data || [];
+ allOrders=data||[];
+ $("statOrders").textContent=allOrders.length;
  renderOrders();
- $("statOrders").textContent = window.allOrders.length;
+ if(isAdmin)$("adminOrders").textContent=allOrders.length;
 }
 
-function renderOrders() {
- const list = $("orderList");
- const search = ($("orderSearch").value || "").toLowerCase();
- const city = $("cityFilter").value;
-
- const filtered = (window.allOrders || []).filter(o => {
-  const text = `${o.title || ""} ${o.description || ""} ${o.city || ""}`.toLowerCase();
-  return text.includes(search) && (!city || o.city === city);
+function renderOrders(){
+ const list=$("orderList");
+ if(!list)return;
+ const search=($("orderSearch").value||"").toLowerCase();
+ const district=$("cityFilter").value;
+ const filtered=allOrders.filter(o=>{
+  const category=String(o.category||"").toLowerCase();
+  const place=String(o.district||"").toLowerCase();
+  const desc=String(o.description||"").toLowerCase();
+  return (category+" "+place+" "+desc).includes(search)&&(!district||place.includes(district.toLowerCase()));
  });
-
- if (!filtered.length) {
-  list.innerHTML = '<div class="empty">Пока нет подходящих заказов. Будьте первым!</div>';
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">Пока нет подходящих заказов.</div>';
   return;
  }
-
- list.innerHTML = filtered.map(o => `
-  <article class="ordercard">
-   <span class="tag">${escapeHTML(o.status || "Открыт")}</span>
-   <h3>${escapeHTML(o.title || "Заказ без названия")}</h3>
-   <p>${escapeHTML(o.description || "")}</p>
-   <p>📍 ${escapeHTML(o.city || "Город не указан")}</p>
-   <p>${escapeHTML(o.address || "")}</p>
-   <div class="price">${Number(o.budget || 0).toLocaleString("ru-RU")} ₸</div>
-   <div class="actions">
-    <button class="btn small" onclick="applyOrder('${escapeHTML(o.id)}')">Откликнуться</button>
-   </div>
-  </article>
- `).join("");
+ list.innerHTML=filtered.map(o=>{
+  const isOwner=currentUser&&o.customer_id===currentUser.id;
+  const status=o.status||"open";
+  return `
+   <article class="ordercard">
+    <span class="tag">${escapeHTML(status)}</span>
+    <h3>${escapeHTML(o.category||"Сварочная работа")}</h3>
+    <p>${escapeHTML(o.description||"Описание не указано")}</p>
+    <p>📍 ${escapeHTML(o.district||"Место не указано")}</p>
+    <div class="price">${escapeHTML(o.budget||"Договорная")} ₸</div>
+    <div class="actions">
+     ${status==="open"&&!isOwner?`<button class="btn small" onclick="applyOrder(${Number(o.id)})">Откликнуться</button>`:""}
+     ${isOwner?`<button class="btn small secondary" onclick="viewApplications(${Number(o.id)})">Отклики</button>`:""}
+    </div>
+   </article>`;
+ }).join("");
 }
 
-async function createOrder() {
- if (!currentUser) return openAuth();
-
- const title = $("orderTitle").value.trim();
- const description = $("orderDescription").value.trim();
- const city = $("orderCity").value.trim();
-
- if (!title || !city) return toast("Укажи название заказа и город");
-
- const payload = {
-  title,
+async function createOrder(){
+ if(!currentUser){openAuth();return;}
+ const category=$("orderCategory").value.trim();
+ const district=$("orderDistrict").value.trim();
+ const description=$("orderDescription").value.trim();
+ const budget=$("orderBudget").value.trim();
+ if(!category||!district||!description)return toast("Заполни работу, город и описание");
+ const payload={
+  category,
+  district,
   description,
-  city,
-  address: $("orderAddress").value.trim(),
-  budget: Number($("orderBudget").value || 0),
-  status: "open",
-  customer_id: currentUser.id
+  budget:budget||"Договорная",
+  status:"open",
+  customer_id:currentUser.id
  };
-
- const { error } = await sb.from("orders").insert(payload);
-
- if (error) {
+ const {error}=await sb.from("orders").insert(payload);
+ if(error){
   console.error(error);
-  return toast("Ошибка публикации: " + error.message);
+  return toast("Ошибка публикации: "+error.message);
  }
-
  closeModal("orderModal");
- ["orderTitle","orderDescription","orderCity","orderAddress","orderBudget"]
-  .forEach(id => $(id).value = "");
-
+ ["orderCategory","orderDistrict","orderDescription","orderBudget"].forEach(id=>$(id).value="");
  toast("Заказ опубликован!");
  await loadOrders();
 }
 
-async function applyOrder(orderId) {
- if (!currentUser) return openAuth();
- toast("Для откликов необходимо дополнительно настроить таблицу откликов. Скоро подключим.");
-}
-
-async function loadWelders() {
- const { data, error } = await sb
-  .from("welders")
-  .select("*")
-  .order("created_at", { ascending: false })
-  .limit(100);
-
- if (error) {
-  $("welderList").innerHTML =
-   '<div class="empty">Не удалось загрузить мастеров.</div>';
+async function loadWelders(){
+ const {data,error}=await sb.from("welders").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){
+  $("welderList").innerHTML='<div class="empty">Не удалось загрузить мастеров.</div>';
   console.error(error);
   return;
  }
-
- window.allWelders = data || [];
+ allWelders=data||[];
+ $("statWelders").textContent=allWelders.length;
  renderWelders();
- $("statWelders").textContent = window.allWelders.length;
+ if(isAdmin)$("adminWelders").textContent=allWelders.length;
 }
 
-function renderWelders() {
- const list = $("welderList");
-
- if (!window.allWelders?.length) {
-  list.innerHTML = '<div class="empty">Профили мастеров скоро появятся.</div>';
+function renderWelders(){
+ const list=$("welderList");
+ if(!allWelders.length){
+  list.innerHTML='<div class="empty">Профили мастеров скоро появятся. Создай первый!</div>';
   return;
  }
-
- list.innerHTML = window.allWelders.map(w => `
+ list.innerHTML=allWelders.map(w=>`
   <article class="card">
    <div class="cardicon">🧑‍🏭</div>
-   <h3>${escapeHTML(w.full_name || "Мастер")}</h3>
-   <p>📍 ${escapeHTML(w.city || "Город не указан")}</p>
-   <p>Опыт: ${escapeHTML(w.experience || "Не указан")}</p>
-   <p>${escapeHTML(w.description || "")}</p>
-   <div class="actions">
-    <a class="btn small" href="tel:${escapeHTML(w.phone || "")}">Связаться</a>
-   </div>
+   <h3>${escapeHTML(w.full_name||"Мастер")}</h3>
+   <p>📍 ${escapeHTML(w.city||"Город не указан")}</p>
+   <p>Опыт: ${escapeHTML(w.experience||"Не указан")}</p>
+   <p>${escapeHTML(w.description||"")}</p>
   </article>
  `).join("");
 }
 
-async function createWelder() {
- if (!currentUser) return openAuth();
-
- const name = $("welderName").value.trim();
- const phone = $("welderPhone").value.trim();
- const city = $("welderCity").value.trim();
-
- if (!name || !phone || !city) {
-  return toast("Заполни имя, телефон и город");
- }
-
- const payload = {
-  full_name: name,
+async function createWelder(){
+ if(!currentUser){openAuth();return;}
+ const full_name=$("welderName").value.trim();
+ const phone=$("welderPhone").value.trim();
+ const city=$("welderCity").value.trim();
+ if(!full_name||!phone||!city)return toast("Заполни имя, телефон и город");
+ const {data:existing,error:checkError}=await sb.from("welders").select("id").eq("owner_id",currentUser.id).maybeSingle();
+ if(checkError)return toast("Не удалось проверить профиль: "+checkError.message);
+ if(existing)return toast("У тебя уже есть профиль сварщика. Второй профиль создавать нельзя.");
+ const payload={
+  full_name,
   phone,
   city,
-  experience: $("welderExperience").value.trim(),
-  description: $("welderDescription").value.trim()
+  experience:$("welderExperience").value.trim(),
+  description:$("welderDescription").value.trim(),
+  owner_id:currentUser.id
  };
-
- const { error } = await sb.from("welders").insert(payload);
-
- if (error) {
+ const {error}=await sb.from("welders").insert(payload);
+ if(error){
   console.error(error);
-  return toast("Ошибка создания профиля: " + error.message);
+  return toast("Ошибка создания профиля: "+error.message);
  }
-
  closeModal("welderModal");
  toast("Профиль создан!");
  await loadWelders();
 }
 
-async function openAdmin() {
- if (!currentUser || !isAdmin) return toast("Доступ запрещён");
-
- let panel = $("adminPanel");
-
- if (!panel) {
-  panel = document.createElement("section");
-  panel.id = "adminPanel";
-  panel.innerHTML = `
-   <div class="container">
-    <div class="sectionhead">
-     <div><div class="eyebrow">Управление платформой</div>
-     <h2>Административная панель</h2></div>
-     <button class="btn secondary small" onclick="closeAdmin()">Закрыть</button>
-    </div>
-    <div class="grid">
-     <div class="card"><h3>Заказы</h3><strong id="adminOrders">0</strong></div>
-     <div class="card"><h3>Мастера</h3><strong id="adminWelders">0</strong></div>
-     <div class="card"><h3>Администратор</h3><strong>Авторизован</strong></div>
-    </div>
-    <div class="notice">Панель показывает данные платформы. Для безопасного удаления, блокировок и управления администраторами потребуются отдельные серверные политики доступа.</div>
-    <div class="card">
-     <h3>Последние заказы</h3>
-     <div id="adminOrderList"></div>
-    </div>
-    <div class="card" style="margin-top:15px">
-     <h3>Последние профили сварщиков</h3>
-     <div id="adminWelderList"></div>
-    </div>
-   </div>`;
-  document.querySelector("main").appendChild(panel);
+async function applyOrder(orderId){
+ if(!currentUser){openAuth();return;}
+ const order=allOrders.find(o=>Number(o.id)===Number(orderId));
+ if(!order)return toast("Заказ не найден");
+ if(order.customer_id===currentUser.id)return toast("Нельзя откликнуться на собственный заказ");
+ if(order.status!=="open")return toast("Этот заказ уже закрыт");
+ const {data:profile,error:profileError}=await sb.from("welders").select("id").eq("owner_id",currentUser.id).maybeSingle();
+ if(profileError)return toast("Ошибка проверки профиля: "+profileError.message);
+ if(!profile){
+  toast("Сначала создай профиль сварщика");
+  openWelder();
+  return;
  }
-
- panel.style.display = "block";
- $("adminOrders").textContent = (window.allOrders || []).length;
- $("adminWelders").textContent = (window.allWelders || []).length;
-
- $("adminOrderList").innerHTML = (window.allOrders || []).slice(0,10).map(o =>
-  `<p>${escapeHTML(o.title)} — ${escapeHTML(o.city)} — ${escapeHTML(o.status)}</p>`
- ).join("") || "<p>Заказов пока нет</p>";
-
- $("adminWelderList").innerHTML = (window.allWelders || []).slice(0,10).map(w =>
-  `<p>${escapeHTML(w.full_name)} — ${escapeHTML(w.city)}</p>`
- ).join("") || "<p>Мастеров пока нет</p>";
-
- panel.scrollIntoView({behavior:"smooth"});
+ const {data:existing,error:existingError}=await sb.from("applications").select("id").eq("order_id",Number(orderId)).eq("welder_id",profile.id).maybeSingle();
+ if(existingError)return toast("Ошибка проверки отклика: "+existingError.message);
+ if(existing)return toast("Ты уже откликался на этот заказ");
+ const message=prompt("Напиши заказчику короткое сообщение:","Здравствуйте! Готов обсудить выполнение вашего заказа.");
+ if(message===null)return;
+ const {error}=await sb.from("applications").insert({
+  order_id:Number(orderId),
+  welder_id:profile.id,
+  applicant_id:currentUser.id,
+  message:message.trim(),
+  status:"pending"
+ });
+ if(error){
+  console.error(error);
+  return toast("Не удалось отправить отклик: "+error.message);
+ }
+ toast("Отклик отправлен заказчику!");
 }
 
-function closeAdmin() {
- const panel = $("adminPanel");
- if (panel) panel.style.display = "none";
+async function viewApplications(orderId){
+ if(!currentUser){openAuth();return;}
+ const order=allOrders.find(o=>Number(o.id)===Number(orderId));
+ if(!order||order.customer_id!==currentUser.id)return toast("Нет доступа к этому заказу");
+ const {data,error}=await sb.from("applications")
+  .select("id,message,status,created_at,welder_id,welders(full_name,phone,city,experience,description)")
+  .eq("order_id",Number(orderId))
+  .order("created_at",{ascending:false});
+ if(error){
+  console.error(error);
+  return toast("Не удалось загрузить отклики: "+error.message);
+ }
+ if(!data||!data.length)return toast("На этот заказ пока никто не откликнулся");
+ const pending=data.filter(a=>a.status==="pending");
+ let text="ОТКЛИКИ НА ЗАКАЗ\n\n";
+ data.forEach((a,i)=>{
+  const w=a.welders||{};
+  text+=(i+1)+". "+(w.full_name||"Мастер")+"\n";
+  text+="Город: "+(w.city||"не указан")+"\n";
+  text+="Телефон: "+(w.phone||"не указан")+"\n";
+  text+="Опыт: "+(w.experience||"не указан")+"\n";
+  text+="Сообщение: "+(a.message||"нет")+"\n";
+  text+="Статус: "+a.status+"\n\n";
+ });
+ if(!pending.length){
+  alert(text);
+  return;
+ }
+ const choices=pending.map((a,i)=>({application:a,number:i+1}));
+ let promptText=text+"Чтобы выбрать исполнителя, введи номер одного из ожидающих откликов:\n";
+ choices.forEach((x,i)=>{promptText+=(i+1)+". "+(x.application.welders?.full_name||"Мастер")+"\n";});
+ const answer=prompt(promptText);
+ if(answer===null||!answer.trim())return;
+ const selected=choices[Number(answer)-1]?.application;
+ if(!selected)return toast("Неверный номер");
+ const confirmed=confirm("Принять этого сварщика и закрыть остальные отклики?");
+ if(!confirmed)return;
+ const {error:acceptError}=await sb.rpc("accept_application",{p_application_id:selected.id});
+ if(acceptError){
+  console.error(acceptError);
+  return toast("Не удалось принять отклик: "+acceptError.message);
+ }
+ toast("Исполнитель выбран!");
+ await loadOrders();
+ const phone=String(selected.welders?.phone||"").replace(/\D/g,"");
+ if(phone){
+  let normalized=phone;
+  if(normalized.startsWith("8"))normalized="7"+normalized.slice(1);
+  if(normalized.length===10)normalized="7"+normalized;
+  const message=encodeURIComponent("Здравствуйте! Вы выбраны исполнителем по заказу на WELD PRO KZ. Давайте обсудим детали.");
+  window.location.href="https://wa.me/"+normalized+"?text="+message;
+ }else{
+  alert("Исполнитель выбран. Телефон в профиле не указан.");
+ }
 }
 
-async function init() {
- const { data } = await sb.auth.getSession();
- currentUser = data.session?.user || null;
-
+async function init(){
+ const {data}=await sb.auth.getSession();
+ currentUser=data.session?.user||null;
+ await Promise.all([loadOrders(),loadWelders()]);
  await refreshUser();
- await Promise.all([loadOrders(), loadWelders()]);
-
- sb.auth.onAuthStateChange(async (_event, session) => {
-  currentUser = session?.user || null;
-  await refreshUser();
+ sb.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  setTimeout(refreshUser,0);
  });
 }
 
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
 </html>
-
 
