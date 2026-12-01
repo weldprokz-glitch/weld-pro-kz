@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WELD PRO KZ — Сварочная платформа Казахстана</title>
-<meta name="description" content="Платформа для поиска сварщиков и заказов на сварочные работы в Казахстане.">
+<meta name="description" content="Поиск сварщиков и заказов на сварочные работы в Казахстане.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1018;--panel:#131d2a;--panel2:#192637;--text:#f4f7fb;--muted:#9eacbd;--orange:#ff8a24;--line:#263447;--green:#35c98a}
@@ -18,7 +17,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(11,16,24,.96);border-bot
 .nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span,h1 span{color:var(--orange)}
-.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 .navlinks a{color:var(--muted);text-decoration:none;font-size:14px}
 .container{max-width:1150px;margin:auto;padding:0 20px}
 .hero{padding:65px 0 50px}
@@ -27,7 +26,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(11,16,24,.96);border-bot
 h1{font-size:clamp(38px,6vw,65px);line-height:1.04;margin:15px 0}
 .hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--orange);color:#17120d}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--orange);color:#17120d;text-decoration:none}
 .btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
 .btn:disabled{opacity:.55;cursor:wait}
 .hero-card{background:linear-gradient(145deg,#1c2a3c,#111a26);border:1px solid var(--line);border-radius:20px;padding:25px}
@@ -37,7 +36,7 @@ h1{font-size:clamp(38px,6vw,65px);line-height:1.04;margin:15px 0}
 .stat{background:var(--panel);padding:15px;border-radius:12px}
 .stat strong{display:block;font-size:22px}
 .stat small{color:var(--muted)}
-section{padding:45px 0}
+section{padding:42px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
 h2{font-size:30px;margin:0 0 8px}
 h3{margin:12px 0 6px}
@@ -47,14 +46,14 @@ h3{margin:12px 0 6px}
 .category{transition:.2s}
 .category:hover{border-color:var(--orange);transform:translateY(-2px)}
 .emoji{font-size:30px}
-.category p,.order p{color:var(--muted);font-size:14px;line-height:1.5}
+.category p,.order p,.welder-card p{color:var(--muted);font-size:14px;line-height:1.5}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 input,select,textarea{width:100%;background:#0d1520;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;outline:none;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--orange)}
 .toolbar input{flex:1;min-width:180px}
 .toolbar select{width:auto;min-width:150px}
-.order-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.order h3{margin:10px 0}
+.order-list,.welder-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.order h3,.welder-card h3{margin:10px 0}
 .tag{display:inline-block;background:#26364a;color:#dbe8f6;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px}
 .price{font-size:21px;color:var(--green);font-weight:900;margin-top:12px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
@@ -70,19 +69,24 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .photo-preview,.order-photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.photo-preview img,.order-photos img{width:92px;height:82px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.photo-preview img,.order-photos img,.welder-photo{width:92px;height:82px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.welder-photo{width:100%;height:190px;object-fit:cover}
 .photo-help{font-size:12px;color:var(--muted);margin-top:7px}
 .owner-code{background:#0d1520;border:1px solid var(--orange);border-radius:12px;padding:16px;margin-top:15px}
 .owner-code strong{display:block;font-size:18px;letter-spacing:1px;overflow-wrap:anywhere;color:var(--orange);margin:10px 0}
 .response-card{background:#0d1520;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}
+.welder-card{overflow:hidden}
+.welder-card .welder-content{padding:15px}
+.welder-card .welder-photo{display:block}
+.welder-card .btn{margin-top:8px}
 @media(max-width:750px){
  .nav{padding:13px 15px}
- .navlinks{gap:10px}
+ .navlinks{gap:9px}
  .navlinks a{font-size:12px}
  .hero{padding:40px 0 25px}
  .hero-grid{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr}
- .order-list{grid-template-columns:1fr}
+ .order-list,.welder-list{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr}
  h2{font-size:25px}
 }
@@ -101,6 +105,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
   <nav class="navlinks">
    <a href="#home">Главная</a>
    <a href="#orders">Заказы</a>
+   <a href="#welderCatalog">Сварщики</a>
    <a href="#myOrders">Мои заказы</a>
    <a href="#workers">Сварщикам</a>
   </nav>
@@ -117,8 +122,9 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
    <h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1>
    <p>Находите заказы, сварщиков и клиентов. WELD PRO KZ объединяет сварочную отрасль Казахстана на одной платформе.</p>
    <div class="actions">
-    <a href="#orders"><button class="btn">Найти заказ</button></a>
-    <a href="#publish"><button class="btn secondary">Разместить заказ</button></a>
+    <a href="#orders" class="btn">Найти заказ</a>
+    <a href="#publish" class="btn secondary">Разместить заказ</a>
+    <a href="#welderRegister" class="btn secondary">Я сварщик</a>
    </div>
   </div>
   <div class="hero-card">
@@ -128,7 +134,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
    <p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p>
    <div class="stats">
     <div class="stat"><strong id="statOrders">—</strong><small>Заказов</small></div>
-    <div class="stat"><strong>24/7</strong><small>Доступ</small></div>
+    <div class="stat"><strong id="statWelders">—</strong><small>Сварщиков</small></div>
     <div class="stat"><strong>KZ</strong><small>Казахстан</small></div>
    </div>
   </div>
@@ -136,9 +142,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </section>
 
 <section id="categories">
- <div class="section-head">
-  <div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div>
- </div>
+ <div class="section-head"><div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div></div>
  <div class="grid">
   <div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div>
   <div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div>
@@ -150,9 +154,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </section>
 
 <section id="orders">
- <div class="section-head">
-  <div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div>
- </div>
+ <div class="section-head"><div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div></div>
  <div class="toolbar">
   <input id="search" placeholder="Поиск по заказам...">
   <select id="cityFilter">
@@ -162,52 +164,48 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
  <div class="order-list" id="orderList"><div class="empty">Загружаем заказы...</div></div>
 </section>
 
-<section id="myOrders">
- <div class="section-head">
-  <div><h2>Мои заказы</h2><p class="sub">Введите личный код, чтобы посмотреть отклики сварщиков</p></div>
+<section id="welderCatalog">
+ <div class="section-head"><div><h2>Каталог сварщиков</h2><p class="sub">Найдите специалиста в своём городе</p></div></div>
+ <div class="toolbar">
+  <input id="welderSearch" placeholder="Поиск по имени или специализации...">
+  <select id="welderCityFilter">
+   <option value="">Все города</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option>
+  </select>
  </div>
+ <div class="welder-list" id="welderList"><div class="empty">Загружаем каталог сварщиков...</div></div>
+</section>
+
+<section id="myOrders">
+ <div class="section-head"><div><h2>Мои заказы</h2><p class="sub">Введите личный код, чтобы посмотреть отклики сварщиков</p></div></div>
  <div class="panel">
-  <div class="field">
-   <label>Ваш личный код</label>
-   <input id="ownerCodeInput" autocomplete="off" placeholder="Введите личный код заказа">
-  </div>
+  <div class="field"><label>Ваш личный код</label><input id="ownerCodeInput" autocomplete="off" placeholder="Введите личный код заказа"></div>
   <button class="btn" type="button" id="findMyOrder" style="margin-top:12px">Найти мой заказ</button>
   <div id="myOrderResult" style="margin-top:15px"></div>
  </div>
 </section>
 
 <section id="publish">
- <div class="section-head">
-  <div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div>
- </div>
+ <div class="section-head"><div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div></div>
  <div class="panel">
   <form id="orderForm" class="form-grid">
    <div class="field"><label>Название работы *</label><input id="title" required placeholder="Например: изготовить ворота"></div>
-   <div class="field">
-    <label>Категория *</label>
-    <select id="category" required>
-     <option value="">Выберите категорию</option><option>Металлоконструкции</option><option>Сварочные работы</option><option>Трубы и отопление</option><option>Автосварка</option><option>Промышленность</option><option>Ремонт металла</option>
-    </select>
+   <div class="field"><label>Категория *</label>
+    <select id="category" required><option value="">Выберите категорию</option><option>Металлоконструкции</option><option>Сварочные работы</option><option>Трубы и отопление</option><option>Автосварка</option><option>Промышленность</option><option>Ремонт металла</option></select>
    </div>
-   <div class="field">
-    <label>Город *</label>
-    <select id="city" required>
-     <option value="">Выберите город</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option>
-    </select>
+   <div class="field"><label>Город *</label>
+    <select id="city" required><option value="">Выберите город</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select>
    </div>
    <div class="field"><label>Бюджет, тенге</label><input id="budget" type="number" min="0" placeholder="Например: 50000"></div>
    <div class="field full"><label>Описание работы *</label><textarea id="description" required placeholder="Что нужно сделать, размеры, материалы, сроки..."></textarea></div>
    <div class="field full">
-    <label>Фотографии работы (до 5 фото)</label>
-    <input id="orderPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-    <div class="photo-help">Можно прикрепить до 5 изображений JPG, PNG или WEBP. Максимум 5 МБ каждое.</div>
-    <div id="photoPreview" class="photo-preview"></div>
+    <label>Фотографии работы (до 5 фото)</label><input id="orderPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="photo-help">JPG, PNG или WEBP. Максимум 5 МБ каждое.</div><div id="photoPreview" class="photo-preview"></div>
    </div>
    <div class="field"><label>Телефон для связи *</label><input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX"></div>
    <div class="field"><label>Ваше имя</label><input id="author" placeholder="Как к вам обращаться"></div>
    <div class="field full">
     <button class="btn" type="submit" id="publishButton">Опубликовать заказ</button>
-    <div class="notice">На начальном этапе размещение бесплатное. Телефон сохраняется в базе и не показывается в общей ленте заказов.</div>
+    <div class="notice">На начальном этапе размещение бесплатное. Телефон не показывается в общей ленте заказов.</div>
     <p id="formMessage" class="sub" role="status"></p>
    </div>
   </form>
@@ -215,9 +213,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </section>
 
 <section id="workers">
- <div class="section-head">
-  <div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div>
- </div>
+ <div class="section-head"><div><h2>Раздел для сварщиков</h2><p class="sub">Создайте профиль и находите новых клиентов</p></div></div>
  <div class="grid">
   <div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div>
   <div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div>
@@ -225,21 +221,45 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
  </div>
 </section>
 
-<section id="about">
- <div class="section-head">
-  <div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div>
+<section id="welderRegister">
+ <div class="section-head"><div><h2>Регистрация сварщика</h2><p class="sub">Заполните анкету, чтобы попасть в каталог специалистов</p></div></div>
+ <div class="panel">
+  <form id="welderForm" class="form-grid">
+   <div class="field"><label>Ваше имя *</label><input id="welderName" required placeholder="Имя или имя и фамилия"></div>
+   <div class="field"><label>Город *</label>
+    <select id="welderCity" required><option value="">Выберите город</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select>
+   </div>
+   <div class="field"><label>Телефон / WhatsApp *</label><input id="welderPhone" type="tel" required placeholder="+7 7XX XXX XX XX"></div>
+   <div class="field"><label>Специализация *</label>
+    <select id="welderSpecialization" required><option value="">Выберите направление</option><option>Ручная дуговая сварка</option><option>Полуавтоматическая сварка</option><option>Аргонная сварка</option><option>Трубы и отопление</option><option>Металлоконструкции</option><option>Автосварка</option><option>Монтажные работы</option><option>Другое</option></select>
+   </div>
+   <div class="field"><label>Опыт работы</label><input id="welderExperience" placeholder="Например: 5 лет"></div>
+   <div class="field full"><label>О себе и своих услугах</label><textarea id="welderAbout" placeholder="Какие работы выполняете, какое оборудование используете, с какими материалами работаете..."></textarea></div>
+   <div class="field full">
+    <label>Фотографии ваших работ (до 5 фото)</label><input id="welderPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="photo-help">Добавьте фотографии выполненных работ. JPG, PNG или WEBP, до 5 МБ каждое.</div>
+    <div id="welderPhotoPreview" class="photo-preview"></div>
+   </div>
+   <div class="field full">
+    <button class="btn" type="submit" id="welderSubmitButton">Отправить анкету</button>
+    <div class="notice">Профиль появится в каталоге после проверки администратором. Размещение анкеты бесплатное. Указывая телефон, вы соглашаетесь показывать его посетителям опубликованного профиля.</div>
+    <p id="welderFormMessage" class="sub" role="status"></p>
+   </div>
+  </form>
  </div>
+</section>
+
+<section id="about">
+ <div class="section-head"><div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div></div>
  <div class="steps">
-  <div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div>
+  <div class="panel"><div class="step-number">01</div><h3>Создайте заказ или профиль</h3><p class="sub">Укажите город, описание и контакты.</p></div>
   <div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div>
   <div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div>
  </div>
 </section>
 
 <section id="adminAccess">
- <div class="section-head">
-  <div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div>
- </div>
+ <div class="section-head"><div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div></div>
  <div class="panel">
   <form id="adminLogin" class="form-grid">
    <div class="field"><label>Email администратора</label><input id="adminEmail" type="email" required autocomplete="username"></div>
@@ -247,7 +267,11 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
    <div class="field full"><button class="btn" type="submit">Войти в панель</button><p id="adminMessage" class="sub" role="status"></p></div>
   </form>
   <div id="adminPanel" class="hidden">
-   <div class="toolbar"><strong>Управление заказами</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div>
+   <div class="toolbar"><strong>Управление платформой</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div>
+   <h3>Заявки на профили сварщиков</h3>
+   <p class="sub">Новые анкеты ожидают проверки. Одобренные профили появятся в каталоге.</p>
+   <div id="adminWelders" class="order-list"><div class="empty">Загрузка анкет...</div></div>
+   <h3 style="margin-top:30px">Управление заказами</h3>
    <div id="adminOrders" class="order-list"></div>
   </div>
  </div>
@@ -256,14 +280,10 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </div>
 </main>
 
-<footer>
- <div class="container">
-  <div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div>
-  <div>© 2026 WELD PRO KZ. Все права защищены.</div>
- </div>
-</footer>
-
-<script>
+<footer><div class="container">
+ <div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div>
+ <div>© 2026 WELD PRO KZ. Все права защищены.</div>
+</div></footer><script>
 const SUPABASE_URL="https://bpozmwdoexotbpjscxeq.supabase.co";
 const SUPABASE_KEY="sb_publishable_3Tuqp2HBafeehaT4GMGLVw_cNrBMj53";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -271,14 +291,12 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-const photoInput=document.getElementById("orderPhotos");
-const photoPreview=document.getElementById("photoPreview");
-
-function selectedPhotos(){
- return Array.from(photoInput.files||[]);
+function phoneDigits(value){return String(value||"").replace(/\D/g,"");}
+function whatsappLink(phone){
+ let digits=phoneDigits(phone);
+ if(digits.startsWith("8"))digits="7"+digits.slice(1);
+ return digits?"https://wa.me/"+digits:"";
 }
-
 function validatePhotos(files){
  if(files.length>5)return "Можно прикрепить не больше 5 фотографий.";
  for(const file of files){
@@ -287,35 +305,27 @@ function validatePhotos(files){
  }
  return "";
 }
-
-photoInput.addEventListener("change",()=>{
- const files=selectedPhotos(),problem=validatePhotos(files);
- if(problem){
-  alert(problem);
-  photoInput.value="";
-  photoPreview.innerHTML="";
-  return;
- }
- photoPreview.innerHTML="";
+function previewFiles(input,target){
+ const files=Array.from(input.files||[]);
+ const problem=validatePhotos(files);
+ if(problem){alert(problem);input.value="";target.innerHTML="";return;}
+ target.innerHTML="";
  files.forEach(file=>{
   const img=document.createElement("img");
   img.alt="Предпросмотр фотографии";
   const reader=new FileReader();
   reader.onload=()=>img.src=reader.result;
   reader.readAsDataURL(file);
-  photoPreview.appendChild(img);
+  target.appendChild(img);
  });
-});
-
-async function uploadOrderPhotos(files){
+}
+async function uploadPhotos(files,folder){
  const urls=[];
  for(const file of files){
-  const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-  const path=`${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=folder+"/"+crypto.randomUUID()+"."+ext;
   const {error}=await db.storage.from("order-photos").upload(path,file,{
-   cacheControl:"3600",
-   upsert:false,
-   contentType:file.type
+   cacheControl:"3600",upsert:false,contentType:file.type
   });
   if(error)throw error;
   const {data}=db.storage.from("order-photos").getPublicUrl(path);
@@ -323,75 +333,67 @@ async function uploadOrderPhotos(files){
  }
  return urls;
 }
-
-async function getOrders(){
- const {data,error}=await db.from("orders")
- .select("id,title,category,city,budget,description,author,status,created_at,photos")
- .eq("status","open")
- .order("created_at",{ascending:false});
- if(error){console.error(error);return null;}
- return data||[];
-}
-
 function photosHTML(photos){
  if(!Array.isArray(photos)||!photos.length)return "";
  return `<div class="order-photos">${photos.map(url=>`<a href="${escapeHTML(url)}" target="_blank" rel="noopener"><img src="${escapeHTML(url)}" alt="Фото работы" loading="lazy"></a>`).join("")}</div>`;
 }
 
+/* ФОТОГРАФИИ ЗАКАЗОВ И ПРОФИЛЕЙ */
+const orderPhotoInput=document.getElementById("orderPhotos");
+const welderPhotoInput=document.getElementById("welderPhotos");
+orderPhotoInput.addEventListener("change",()=>previewFiles(orderPhotoInput,document.getElementById("photoPreview")));
+welderPhotoInput.addEventListener("change",()=>previewFiles(welderPhotoInput,document.getElementById("welderPhotoPreview")));
+
+/* ЗАКАЗЫ */
+async function getOrders(){
+ const {data,error}=await db.from("orders")
+  .select("id,title,category,city,budget,description,author,status,created_at,photos")
+  .eq("status","open").order("created_at",{ascending:false});
+ if(error){console.error(error);return null;}
+ return data||[];
+}
 async function renderOrders(){
  const list=document.getElementById("orderList");
  list.innerHTML='<div class="empty">Загружаем заказы...</div>';
  const all=await getOrders();
-
  if(all===null){
-  list.innerHTML='<div class="empty">Не удалось загрузить заказы. Проверьте подключение.</div>';
+  list.innerHTML='<div class="empty">Не удалось загрузить заказы. Проверьте подключение и настройки доступа.</div>';
   document.getElementById("statOrders").textContent="—";
   return;
  }
-
+ document.getElementById("statOrders").textContent=all.length;
  const search=document.getElementById("search").value.toLowerCase();
  const city=document.getElementById("cityFilter").value;
-
- const orders=all.filter(o=>
-  (o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search)
-  &&(!city||o.city===city)
- );
-
- document.getElementById("statOrders").textContent=all.length;
-
+ const orders=all.filter(o=>(o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search)&&(!city||o.city===city));
  if(!orders.length){
   list.innerHTML='<div class="empty">Заказов пока нет. Будьте первым, кто разместит заявку.</div>';
   return;
  }
-
  list.innerHTML=orders.map(o=>`
- <article class="panel order">
-  <span class="tag">${escapeHTML(o.category)}</span>
-  <span class="tag">📍 ${escapeHTML(o.city)}</span>
-  <h3>${escapeHTML(o.title)}</h3>
-  <p>${escapeHTML(o.description)}</p>
-  ${photosHTML(o.photos)}
-  <div class="price">${o.budget?Number(o.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
-  <p>${escapeHTML(o.author||"Заказчик")}</p>
- </article>`).join("");
+  <article class="panel order" data-order-id="${escapeHTML(o.id)}">
+   <span class="tag">${escapeHTML(o.category)}</span><span class="tag">📍 ${escapeHTML(o.city)}</span>
+   <h3>${escapeHTML(o.title)}</h3><p>${escapeHTML(o.description)}</p>
+   ${photosHTML(o.photos)}
+   <div class="price">${o.budget?Number(o.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+   <p>${escapeHTML(o.author||"Заказчик")}</p>
+   <button class="btn secondary" type="button" data-open-order="${escapeHTML(o.id)}">Подробнее / откликнуться</button>
+  </article>`).join("");
+ list.querySelectorAll("[data-open-order]").forEach(btn=>{
+  btn.addEventListener("click",()=>openOrder(btn.dataset.openOrder));
+ });
 }
-
 document.getElementById("search").addEventListener("input",renderOrders);
 document.getElementById("cityFilter").addEventListener("change",renderOrders);
 
+/* ПУБЛИКАЦИЯ ЗАКАЗА */
 document.getElementById("orderForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
  const msg=document.getElementById("formMessage");
  const button=document.getElementById("publishButton");
- const files=selectedPhotos();
-
+ const files=Array.from(orderPhotoInput.files||[]);
  const problem=validatePhotos(files);
  if(problem){msg.textContent=problem;return;}
-
- // Создаём длинный случайный секретный код для владельца заявки
  const ownerCode=crypto.randomUUID().replace(/-/g,"")+crypto.randomUUID().replace(/-/g,"");
-
  const order={
   title:document.getElementById("title").value.trim(),
   category:document.getElementById("category").value,
@@ -400,206 +402,292 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   description:document.getElementById("description").value.trim(),
   phone:document.getElementById("phone").value.trim(),
   author:document.getElementById("author").value.trim()||"Заказчик",
-  owner_code:ownerCode,
-  status:"open"
+  owner_code:ownerCode,status:"open"
  };
-
- button.disabled=true;
- button.textContent="Публикуем...";
- msg.textContent="";
-
+ button.disabled=true;button.textContent="Публикуем...";msg.textContent="";
  try{
-  if(files.length)order.photos=await uploadOrderPhotos(files);
-
+  if(files.length)order.photos=await uploadPhotos(files,"orders");
   const {error}=await db.from("orders").insert(order);
   if(error)throw error;
-
-  this.reset();
-  photoPreview.innerHTML="";
-
-  msg.innerHTML=`
-   <div class="owner-code">
-    <strong>Заказ успешно опубликован!</strong>
-    <p>Ваш личный код для просмотра откликов. Обязательно сохраните его — повторно показать этот код мы не сможем.</p>
-    <strong id="newOwnerCode">${ownerCode}</strong>
-    <button class="btn secondary" type="button" id="copyOwnerCode">Скопировать код</button>
-   </div>
-  `;
-
+  this.reset();document.getElementById("photoPreview").innerHTML="";
+  msg.innerHTML=`<div class="owner-code">
+   <strong>Заказ успешно опубликован!</strong>
+   <p>Сохраните личный код. Он нужен для просмотра откликов, повторно показать его мы не сможем.</p>
+   <strong>${escapeHTML(ownerCode)}</strong>
+   <button class="btn secondary" type="button" id="copyOwnerCode">Скопировать код</button>
+  </div>`;
   document.getElementById("copyOwnerCode").addEventListener("click",async()=>{
-   try{
-    await navigator.clipboard.writeText(ownerCode);
-    document.getElementById("copyOwnerCode").textContent="Код скопирован!";
-   }catch(err){
-    document.getElementById("copyOwnerCode").textContent="Выделите и скопируйте код вручную";
-   }
+   try{await navigator.clipboard.writeText(ownerCode);document.getElementById("copyOwnerCode").textContent="Код скопирован!";}
+   catch(err){document.getElementById("copyOwnerCode").textContent="Выделите и скопируйте код вручную";}
   });
-
   await renderOrders();
-
  }catch(error){
-  console.error(error);
-  msg.textContent=error.message||"Не удалось опубликовать заказ. Проверьте подключение и настройки фотографий.";
- }finally{
-  button.disabled=false;
-  button.textContent="Опубликовать заказ";
- }
+  console.error(error);msg.textContent=error.message||"Не удалось опубликовать заказ. Проверьте подключение и настройки фотографий.";
+ }finally{button.disabled=false;button.textContent="Опубликовать заказ";}
 });
 
-// Поиск личного заказа и его откликов
+/* ЛИЧНЫЕ ЗАКАЗЫ И ОТКЛИКИ */
 document.getElementById("findMyOrder").addEventListener("click",async()=>{
- const input=document.getElementById("ownerCodeInput");
+ const code=document.getElementById("ownerCodeInput").value.trim();
  const result=document.getElementById("myOrderResult");
  const button=document.getElementById("findMyOrder");
- const code=input.value.trim();
-
- if(!code){
-  result.textContent="Введите личный код.";
-  return;
- }
-
- button.disabled=true;
- button.textContent="Ищем заказ...";
- result.textContent="";
-
+ if(!code){result.textContent="Введите личный код.";return;}
+ button.disabled=true;button.textContent="Ищем заказ...";result.textContent="";
  try{
   const {data,error}=await db.rpc("get_my_order_by_code",{p_code:code});
   if(error)throw error;
-
-  if(!data||!data.order){
-   result.innerHTML='<p class="sub">Заказ не найден. Проверьте правильность личного кода.</p>';
-   return;
-  }
-
-  const order=data.order;
-  const responses=Array.isArray(data.responses)?data.responses:[];
-
-  let html=`
-   <div class="panel">
-    <span class="tag">${escapeHTML(order.category)}</span>
-    <span class="tag">📍 ${escapeHTML(order.city)}</span>
-    <h3>${escapeHTML(order.title)}</h3>
-    <p>${escapeHTML(order.description)}</p>
-    <div class="price">${order.budget?Number(order.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
-    <p>Статус: ${escapeHTML(order.status)}</p>
-    <h3>Отклики сварщиков (${responses.length})</h3>
-  `;
-
-  if(!responses.length){
-   html+='<p class="sub">Пока никто не откликнулся. Загляните позже.</p>';
-  }else{
-   responses.forEach(r=>{
-    const digits=String(r.worker_phone||"").replace(/\D/g,"");
-    const whatsapp=digits?`https://wa.me/${digits}`:"";
-    html+=`
-     <div class="response-card">
-      <strong>${escapeHTML(r.worker_name||"Сварщик")}</strong>
-      <p>${escapeHTML(r.worker_phone||"Телефон не указан")}</p>
-      <p>${escapeHTML(r.message||"Без сообщения")}</p>
-      ${whatsapp?`<a class="btn secondary" style="display:inline-block;text-decoration:none;margin-top:8px" href="${whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:""}
-     </div>
-    `;
-   });
-  }
-
-  html+="</div>";
-  result.innerHTML=html;
-
- }catch(error){
-  console.error(error);
-  result.textContent="Не удалось загрузить заказ. Попробуйте ещё раз.";
- }finally{
-  button.disabled=false;
-  button.textContent="Найти мой заказ";
- }
+  if(!data||!data.order){result.innerHTML='<p class="sub">Заказ не найден. Проверьте правильность личного кода.</p>';return;}
+  const o=data.order,responses=Array.isArray(data.responses)?data.responses:[];
+  let html=`<div class="panel"><span class="tag">${escapeHTML(o.category)}</span>
+   <span class="tag">📍 ${escapeHTML(o.city)}</span><h3>${escapeHTML(o.title)}</h3>
+   <p>${escapeHTML(o.description)}</p>
+   ${photosHTML(o.photos)}
+   <div class="price">${o.budget?Number(o.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+   <p>Статус: ${escapeHTML(o.status)}</p><h3>Отклики сварщиков (${responses.length})</h3>`;
+  if(!responses.length)html+='<p class="sub">Пока никто не откликнулся. Загляните позже.</p>';
+  responses.forEach(r=>{
+   const link=whatsappLink(r.worker_phone);
+   html+=`<div class="response-card"><strong>${escapeHTML(r.worker_name||"Сварщик")}</strong>
+    <p>${escapeHTML(r.worker_phone||"Телефон не указан")}</p><p>${escapeHTML(r.message||"Без сообщения")}</p>
+    ${link?`<a class="btn secondary" href="${link}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:""}</div>`;
+  });
+  result.innerHTML=html+"</div>";
+ }catch(error){console.error(error);result.textContent="Не удалось загрузить заказ. Попробуйте ещё раз.";}
+ finally{button.disabled=false;button.textContent="Найти мой заказ";}
 });
 
+/* ОКНО ЗАКАЗА И ОТКЛИК СВАРЩИКА */
+let selectedOrderId=null;
+const orderModal=document.createElement("div");
+orderModal.id="orderModal";
+orderModal.style.cssText="display:none;position:fixed;inset:0;z-index:1000;background:#000b;padding:18px;overflow:auto";
+orderModal.innerHTML=`<div style="max-width:600px;margin:35px auto;background:#131d2a;border:1px solid #263447;border-radius:16px;padding:20px;color:white">
+ <button type="button" id="closeOrderModal" class="btn secondary" style="float:right">Закрыть ✕</button>
+ <div id="orderDetails" style="clear:both;padding-top:12px"></div>
+ <h3>Откликнуться на заказ</h3>
+ <form id="responseForm">
+  <p><input id="workerName" required placeholder="Ваше имя"></p>
+  <p><input id="workerPhone" type="tel" required placeholder="Ваш телефон"></p>
+  <p><textarea id="workerMessage" placeholder="Напишите, чем можете помочь"></textarea></p>
+  <button class="btn" id="responseButton" type="submit">Отправить отклик</button><p id="responseMessage"></p>
+ </form></div>`;
+document.body.appendChild(orderModal);
+document.getElementById("closeOrderModal").onclick=()=>orderModal.style.display="none";
+orderModal.addEventListener("click",e=>{if(e.target===orderModal)orderModal.style.display="none";});
+
+async function openOrder(id){
+ const {data,error}=await db.from("orders")
+  .select("id,title,category,city,budget,description,author,photos,status")
+  .eq("id",id).maybeSingle();
+ if(error||!data){alert("Не удалось открыть заказ.");return;}
+ selectedOrderId=data.id;
+ document.getElementById("orderDetails").innerHTML=`
+  <span class="tag">${escapeHTML(data.category)}</span><span class="tag">📍 ${escapeHTML(data.city)}</span>
+  <h2>${escapeHTML(data.title)}</h2><p>${escapeHTML(data.description)}</p>${photosHTML(data.photos)}
+  <div class="price">${data.budget?Number(data.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
+  <p>${escapeHTML(data.author||"Заказчик")}</p>`;
+ document.getElementById("responseMessage").textContent="";
+ document.getElementById("responseForm").reset();
+ orderModal.style.display="block";
+}
+document.getElementById("responseForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!selectedOrderId)return;
+ const button=document.getElementById("responseButton"),msg=document.getElementById("responseMessage");
+ button.disabled=true;button.textContent="Отправляем...";msg.textContent="";
+ try{
+  const {error}=await db.from("order_responses").insert({
+   order_id:selectedOrderId,
+   worker_name:document.getElementById("workerName").value.trim(),
+   worker_phone:document.getElementById("workerPhone").value.trim(),
+   message:document.getElementById("workerMessage").value.trim()
+  });
+  if(error)throw error;
+  msg.textContent="Отклик отправлен!";document.getElementById("responseForm").reset();
+ }catch(error){console.error(error);msg.textContent="Не удалось отправить отклик. Проверьте подключение и попробуйте ещё раз.";}
+ finally{button.disabled=false;button.textContent="Отправить отклик";}
+});
+
+/* КАТАЛОГ СВАРЩИКОВ */
+async function getWelders(){
+ const {data,error}=await db.from("welders")
+  .select("id,name,city,phone,specialization,experience,about,photos,created_at")
+  .eq("status","active").order("created_at",{ascending:false});
+ if(error){console.error(error);return null;}
+ return data||[];
+}
+async function renderWelders(){
+ const list=document.getElementById("welderList");
+ list.innerHTML='<div class="empty">Загружаем каталог сварщиков...</div>';
+ const all=await getWelders();
+ if(all===null){list.innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте настройки доступа.</div>';document.getElementById("statWelders").textContent="—";return;}
+ document.getElementById("statWelders").textContent=all.length;
+ const search=document.getElementById("welderSearch").value.toLowerCase();
+ const city=document.getElementById("welderCityFilter").value;
+ const people=all.filter(w=>(w.name+" "+w.specialization+" "+(w.about||"")+" "+w.city).toLowerCase().includes(search)&&(!city||w.city===city));
+ if(!people.length){list.innerHTML='<div class="empty">Пока нет опубликованных профилей по вашему запросу.</div>';return;}
+ list.innerHTML=people.map(w=>{
+  const link=whatsappLink(w.phone);
+  const firstPhoto=Array.isArray(w.photos)&&w.photos.length?w.photos[0]:"";
+  return `<article class="panel welder-card">
+   ${firstPhoto?`<a href="${escapeHTML(firstPhoto)}" target="_blank" rel="noopener"><img class="welder-photo" src="${escapeHTML(firstPhoto)}" alt="Работа сварщика" loading="lazy"></a>`:""}
+   <div class="welder-content">
+    <span class="tag">📍 ${escapeHTML(w.city)}</span><span class="tag">${escapeHTML(w.specialization)}</span>
+    <h3>${escapeHTML(w.name)}</h3>
+    ${w.experience?`<p>Опыт: ${escapeHTML(w.experience)}</p>`:""}
+    ${w.about?`<p>${escapeHTML(w.about)}</p>`:""}
+    ${photosHTML(w.photos&&w.photos.length>1?w.photos.slice(1):[])}
+    ${link?`<a class="btn" href="${link}" target="_blank" rel="noopener">Связаться в WhatsApp</a>`:""}
+   </div></article>`;
+ }).join("");
+}
+document.getElementById("welderSearch").addEventListener("input",renderWelders);
+document.getElementById("welderCityFilter").addEventListener("change",renderWelders);
+
+/* ОТПРАВКА АНКЕТЫ СВАРЩИКА */
+document.getElementById("welderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const button=document.getElementById("welderSubmitButton");
+ const msg=document.getElementById("welderFormMessage");
+ const files=Array.from(welderPhotoInput.files||[]);
+ const problem=validatePhotos(files);
+ if(problem){msg.textContent=problem;return;}
+ button.disabled=true;button.textContent="Отправляем...";msg.textContent="";
+ try{
+  let photos=[];
+  if(files.length)photos=await uploadPhotos(files,"welders");
+  const profile={
+   name:document.getElementById("welderName").value.trim(),
+   city:document.getElementById("welderCity").value,
+   phone:document.getElementById("welderPhone").value.trim(),
+   specialization:document.getElementById("welderSpecialization").value,
+   experience:document.getElementById("welderExperience").value.trim(),
+   about:document.getElementById("welderAbout").value.trim(),
+   photos,status:"pending"
+  };
+  const {error}=await db.from("welders").insert(profile);
+  if(error)throw error;
+  this.reset();document.getElementById("welderPhotoPreview").innerHTML="";
+  msg.textContent="Анкета отправлена на проверку! После одобрения администратора профиль появится в каталоге.";
+ }catch(error){console.error(error);msg.textContent=error.message||"Не удалось отправить анкету. Попробуйте ещё раз.";}
+ finally{button.disabled=false;button.textContent="Отправить анкету";}
+});
+
+/* АДМИН: ЗАКАЗЫ И ОТКЛИКИ */
+async function loadOrderResponses(orderId){
+ const {data,error}=await db.from("order_responses")
+  .select("id,worker_name,worker_phone,message,created_at")
+  .eq("order_id",orderId).order("created_at",{ascending:false});
+ if(error){console.error(error);return '<p class="sub">Не удалось загрузить отклики.</p>';}
+ if(!data||!data.length)return '<p class="sub">Пока откликов нет.</p>';
+ return data.map(r=>{
+  const link=whatsappLink(r.worker_phone);
+  return `<div class="response-card"><strong>${escapeHTML(r.worker_name)}</strong>
+   <p>${escapeHTML(r.worker_phone)}</p><p>${escapeHTML(r.message||"Без сообщения")}</p>
+   ${link?`<a class="btn secondary" href="${link}" target="_blank" rel="noopener">WhatsApp</a>`:""}
+  </div>`;
+ }).join("");
+}
 async function loadAdminOrders(){
  const target=document.getElementById("adminOrders");
- target.innerHTML='<div class="empty">Загружаем...</div>';
-
+ target.innerHTML='<div class="empty">Загружаем заказы...</div>';
  const {data,error}=await db.from("orders")
- .select("id,title,category,city,budget,description,author,status,created_at,photos")
- .order("created_at",{ascending:false});
-
- if(error){
-  console.error(error);
-  target.innerHTML='<div class="empty">Не удалось загрузить заказы.</div>';
-  return;
- }
-
- if(!data||!data.length){
-  target.innerHTML='<div class="empty">Заказов пока нет.</div>';
-  return;
- }
-
+  .select("id,title,category,city,budget,description,author,status,created_at,photos,phone")
+  .order("created_at",{ascending:false});
+ if(error){console.error(error);target.innerHTML='<div class="empty">Не удалось загрузить заказы. Проверьте права администратора.</div>';return;}
+ if(!data||!data.length){target.innerHTML='<div class="empty">Заказов пока нет.</div>';return;}
  target.innerHTML=data.map(o=>`
- <article class="panel order">
-  <span class="tag">${escapeHTML(o.status)}</span>
-  <h3>${escapeHTML(o.title)}</h3>
-  <p>${escapeHTML(o.city)} · ${escapeHTML(o.category)}</p>
-  <p>${escapeHTML(o.description)}</p>
-  ${photosHTML(o.photos)}
-  <div class="admin-actions">
-   <button class="btn secondary" type="button" data-toggle="${o.id}" data-status="${escapeHTML(o.status)}">${o.status==="open"?"Скрыть":"Опубликовать"}</button>
-   <button class="btn secondary" type="button" data-delete="${o.id}">Удалить</button>
-  </div>
- </article>`).join("");
-
- target.querySelectorAll("[data-toggle]").forEach(button=>
-  button.addEventListener("click",async()=>{
-   const next=button.dataset.status==="open"?"closed":"open";
-   const {error}=await db.from("orders").update({status:next}).eq("id",button.dataset.toggle);
-   if(error){alert("Не удалось изменить статус заказа.");return;}
-   await loadAdminOrders();
-   await renderOrders();
-  })
- );
-
- target.querySelectorAll("[data-delete]").forEach(button=>
-  button.addEventListener("click",async()=>{
-   if(!confirm("Удалить заказ без возможности восстановления?"))return;
-   const {error}=await db.from("orders").delete().eq("id",button.dataset.delete);
-   if(error){alert("Не удалось удалить заказ.");return;}
-   await loadAdminOrders();
-   await renderOrders();
-  })
- );
+  <article class="panel order" data-admin-order="${escapeHTML(o.id)}">
+   <span class="tag">${escapeHTML(o.status)}</span><h3>${escapeHTML(o.title)}</h3>
+   <p>${escapeHTML(o.city)} · ${escapeHTML(o.category)}</p><p>${escapeHTML(o.description)}</p>
+   <p>Заказчик: ${escapeHTML(o.author||"Не указано")}</p>
+   <p>Телефон: ${escapeHTML(o.phone||"Не указан")}</p>${photosHTML(o.photos)}
+   <div class="admin-actions">
+    <button class="btn secondary" type="button" data-toggle="${escapeHTML(o.id)}" data-status="${escapeHTML(o.status)}">${o.status==="open"?"Скрыть":"Опубликовать"}</button>
+    <button class="btn secondary" type="button" data-delete="${escapeHTML(o.id)}">Удалить</button>
+   </div><div class="admin-responses"><h3>Отклики сварщиков</h3><p class="sub">Загружаем...</p></div>
+  </article>`).join("");
+ for(const o of data){
+  const card=target.querySelector(`[data-admin-order="${CSS.escape(String(o.id))}"]`);
+  if(card)card.querySelector(".admin-responses").innerHTML="<h3>Отклики сварщиков</h3>"+await loadOrderResponses(o.id);
+ }
+ target.querySelectorAll("[data-toggle]").forEach(button=>button.addEventListener("click",async()=>{
+  const next=button.dataset.status==="open"?"closed":"open";
+  const {error}=await db.from("orders").update({status:next}).eq("id",button.dataset.toggle);
+  if(error){alert("Не удалось изменить статус заказа. Проверьте права доступа.");return;}
+  await loadAdminOrders();await renderOrders();
+ }));
+ target.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",async()=>{
+  if(!confirm("Удалить заказ без возможности восстановления?"))return;
+  const {error}=await db.from("orders").delete().eq("id",button.dataset.delete);
+  if(error){alert("Не удалось удалить заказ. Проверьте права доступа.");return;}
+  await loadAdminOrders();await renderOrders();
+ }));
 }
 
+/* АДМИН: МОДЕРАЦИЯ ПРОФИЛЕЙ */
+async function loadAdminWelders(){
+ const target=document.getElementById("adminWelders");
+ target.innerHTML='<div class="empty">Загружаем анкеты...</div>';
+ const {data,error}=await db.from("welders")
+  .select("id,name,city,phone,specialization,experience,about,photos,status,created_at")
+  .order("created_at",{ascending:false});
+ if(error){
+  console.error(error);
+  target.innerHTML='<div class="empty">Не удалось загрузить анкеты. Проверьте права администратора в Supabase.</div>';
+  return;
+ }
+ if(!data||!data.length){target.innerHTML='<div class="empty">Анкет пока нет.</div>';return;}
+ target.innerHTML=data.map(w=>`
+  <article class="panel welder-card" data-admin-welder="${escapeHTML(w.id)}">
+   <span class="tag">${escapeHTML(w.status)}</span><span class="tag">📍 ${escapeHTML(w.city)}</span>
+   <h3>${escapeHTML(w.name)}</h3><p>${escapeHTML(w.specialization)}</p>
+   <p>Телефон: ${escapeHTML(w.phone)}</p>
+   ${w.experience?`<p>Опыт: ${escapeHTML(w.experience)}</p>`:""}
+   ${w.about?`<p>${escapeHTML(w.about)}</p>`:""}
+   ${photosHTML(w.photos)}
+   <div class="admin-actions">
+    <button class="btn" type="button" data-approve-welder="${escapeHTML(w.id)}">Одобрить</button>
+    <button class="btn secondary" type="button" data-reject-welder="${escapeHTML(w.id)}">Отклонить</button>
+    <button class="btn secondary" type="button" data-delete-welder="${escapeHTML(w.id)}">Удалить</button>
+   </div>
+  </article>`).join("");
+ target.querySelectorAll("[data-approve-welder]").forEach(button=>button.addEventListener("click",()=>changeWelderStatus(button.dataset.approveWelder,"active")));
+ target.querySelectorAll("[data-reject-welder]").forEach(button=>button.addEventListener("click",()=>changeWelderStatus(button.dataset.rejectWelder,"rejected")));
+ target.querySelectorAll("[data-delete-welder]").forEach(button=>button.addEventListener("click",async()=>{
+  if(!confirm("Удалить анкету сварщика без возможности восстановления?"))return;
+  const {error}=await db.from("welders").delete().eq("id",button.dataset.deleteWelder);
+  if(error){alert("Не удалось удалить анкету. Проверьте права доступа.");return;}
+  await loadAdminWelders();await renderWelders();
+ }));
+}
+async function changeWelderStatus(id,status){
+ const {error}=await db.from("welders").update({status}).eq("id",id);
+ if(error){console.error(error);alert("Не удалось изменить статус анкеты. Проверьте права доступа.");return;}
+ await loadAdminWelders();await renderWelders();
+}
+
+/* ВХОД И ВЫХОД АДМИНИСТРАТОРА */
 document.getElementById("adminLogin").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const msg=document.getElementById("adminMessage");
  msg.textContent="Проверяем доступ...";
-
  const {data,error}=await db.auth.signInWithPassword({
   email:document.getElementById("adminEmail").value.trim(),
   password:document.getElementById("adminPassword").value
  });
-
- if(error){
-  msg.textContent="Не удалось войти. Проверьте email и пароль.";
-  return;
- }
-
+ if(error){msg.textContent="Не удалось войти. Проверьте email и пароль.";return;}
  const {data:admin,error:adminError}=await db.from("admins")
- .select("role")
- .eq("user_id",data.user.id)
- .maybeSingle();
-
+  .select("role").eq("user_id",data.user.id).maybeSingle();
  if(adminError||!admin){
-  await db.auth.signOut();
-  msg.textContent="У этой учётной записи нет прав администратора.";
-  return;
+  await db.auth.signOut();msg.textContent="У этой учётной записи нет прав администратора.";return;
  }
-
  document.getElementById("adminLogin").classList.add("hidden");
  document.getElementById("adminPanel").classList.remove("hidden");
  msg.textContent="Вход выполнен.";
+ await loadAdminWelders();
  await loadAdminOrders();
 });
-
 document.getElementById("adminLogout").addEventListener("click",async()=>{
  await db.auth.signOut();
  document.getElementById("adminPanel").classList.add("hidden");
@@ -608,166 +696,9 @@ document.getElementById("adminLogout").addEventListener("click",async()=>{
  document.getElementById("adminMessage").textContent="Вы вышли из панели.";
 });
 
-// Окно заказа и отклик сварщика
-let selectedOrderId=null;
-
-const orderModal=document.createElement("div");
-orderModal.id="orderModal";
-orderModal.style.cssText="display:none;position:fixed;inset:0;z-index:1000;background:#000b;padding:18px;overflow:auto;";
-orderModal.innerHTML=`
- <div style="max-width:600px;margin:35px auto;background:#131d2a;border:1px solid #263447;border-radius:16px;padding:20px;color:white">
-  <button type="button" id="closeOrderModal" class="btn secondary" style="float:right">Закрыть ✕</button>
-  <div id="orderDetails" style="clear:both;padding-top:12px"></div>
-  <h3>Откликнуться на заказ</h3>
-  <form id="responseForm">
-   <p><input id="workerName" required placeholder="Ваше имя"></p>
-   <p><input id="workerPhone" type="tel" required placeholder="Ваш телефон"></p>
-   <p><textarea id="workerMessage" placeholder="Напишите, чем можете помочь"></textarea></p>
-   <button class="btn" id="responseButton" type="submit">Отправить отклик</button>
-   <p id="responseMessage"></p>
-  </form>
- </div>`;
-document.body.appendChild(orderModal);
-
-document.getElementById("closeOrderModal").onclick=()=>{
- orderModal.style.display="none";
-};
-
-orderModal.addEventListener("click",e=>{
- if(e.target===orderModal)orderModal.style.display="none";
-});
-
-// Делаем карточки заказов открываемыми
-const originalRenderOrders=renderOrders;
-
-renderOrders=async function(){
- await originalRenderOrders();
-
- const all=await getOrders();
- if(!all)return;
-
- const search=document.getElementById("search").value.toLowerCase();
- const city=document.getElementById("cityFilter").value;
- const filtered=all.filter(o=>
-  (o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search)
-  &&(!city||o.city===city)
- );
-
- const cards=document.querySelectorAll("#orderList .order");
-
- cards.forEach((card,index)=>{
-  const order=filtered[index];
-  if(!order)return;
-
-  card.style.cursor="pointer";
-  card.onclick=()=>{
-   selectedOrderId=order.id;
-
-   document.getElementById("orderDetails").innerHTML=`
-    <span class="tag">${escapeHTML(order.category)}</span>
-    <span class="tag">📍 ${escapeHTML(order.city)}</span>
-    <h2>${escapeHTML(order.title)}</h2>
-    <p>${escapeHTML(order.description)}</p>
-    ${photosHTML(order.photos)}
-    <div class="price">${order.budget?Number(order.budget).toLocaleString("ru-RU")+" ₸":"Договорная цена"}</div>
-    <p>${escapeHTML(order.author||"Заказчик")}</p>
-   `;
-
-   document.getElementById("responseMessage").textContent="";
-   document.getElementById("responseForm").reset();
-   orderModal.style.display="block";
-  };
-
-  card.querySelectorAll("a").forEach(link=>{
-   link.addEventListener("click",e=>e.stopPropagation());
-  });
- });
-};
-
-// Сохранение отклика сварщика
-document.getElementById("responseForm").addEventListener("submit",async e=>{
- e.preventDefault();
-
- const button=document.getElementById("responseButton");
- const message=document.getElementById("responseMessage");
- if(!selectedOrderId)return;
-
- button.disabled=true;
- button.textContent="Отправляем...";
- message.textContent="";
-
- const response={
-  order_id:selectedOrderId,
-  worker_name:document.getElementById("workerName").value.trim(),
-  worker_phone:document.getElementById("workerPhone").value.trim(),
-  message:document.getElementById("workerMessage").value.trim()
- };
-
- const {error}=await db.from("order_responses").insert(response);
-
- if(error){
-  console.error(error);
-  message.textContent="Не удалось отправить. Попробуйте ещё раз.";
- }else{
-  message.textContent="Отклик отправлен!";
-  document.getElementById("responseForm").reset();
- }
-
- button.disabled=false;
- button.textContent="Отправить отклик";
-});
-
-// Отклики в панели владельца
-async function loadOrderResponses(orderId){
- const {data,error}=await db.from("order_responses")
-  .select("id,worker_name,worker_phone,message,created_at")
-  .eq("order_id",orderId)
-  .order("created_at",{ascending:false});
-
- if(error){
-  console.error(error);
-  return '<p class="sub">Не удалось загрузить отклики.</p>';
- }
-
- if(!data||!data.length)return '<p class="sub">Пока откликов нет.</p>';
-
- return data.map(r=>{
-  const digits=String(r.worker_phone||"").replace(/\D/g,"");
-  const whatsapp=digits?`https://wa.me/${digits}`:"";
-
-  return `
-   <div class="response-card">
-    <strong>${escapeHTML(r.worker_name)}</strong>
-    <p>${escapeHTML(r.worker_phone)}</p>
-    <p>${escapeHTML(r.message||"Без сообщения")}</p>
-    ${whatsapp?`<a class="btn secondary" style="display:inline-block;text-decoration:none" href="${whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a>`:""}
-   </div>
-  `;
- }).join("");
-}
-
-const originalLoadAdminOrders=loadAdminOrders;
-
-loadAdminOrders=async function(){
- await originalLoadAdminOrders();
-
- const {data,error}=await db.from("orders")
-  .select("id")
-  .order("created_at",{ascending:false});
-
- if(error||!data)return;
-
- const cards=document.querySelectorAll("#adminOrders .order");
-
- for(let i=0;i<cards.length&&i<data.length;i++){
-  const block=document.createElement("div");
-  block.style.marginTop="15px";
-  block.innerHTML="<h3>Отклики сварщиков</h3>"+await loadOrderResponses(data[i].id);
-  cards[i].appendChild(block);
- }
-};
-
+/* ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА */
 renderOrders();
+renderWelders();
 </script>
 </body>
 </html>
