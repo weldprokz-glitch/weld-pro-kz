@@ -39,6 +39,23 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="categories"><div class="section-head"><div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div></div><div class="grid">
 <div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div><div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div><div class="panel category"><div class="emoji">🚰</div><h3>Трубы и отопление</h3><p>Монтаж труб, ремонт систем и соединений.</p></div><div class="panel category"><div class="emoji">🚗</div><h3>Автосварка</h3><p>Ремонт кузова, глушителей и металлических деталей.</p></div><div class="panel category"><div class="emoji">🏭</div><h3>Промышленность</h3><p>Монтаж и ремонт промышленных конструкций.</p></div><div class="panel category"><div class="emoji">🛠️</div><h3>Ремонт металла</h3><p>Восстановление, усиление и ремонт изделий.</p></div></div></section>
 <section id="orders"><div class="section-head"><div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div></div><div class="toolbar"><input id="search" placeholder="Поиск по заказам..."><select id="cityFilter"><option value="">Все города</option><option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select></div><div class="order-list" id="orderList"><div class="empty">Загружаем заказы...</div></div></section>
+<section id="myOrders">
+  <div class="section-head">
+    <div>
+      <h2>Мои заказы</h2>
+      <p class="sub">Введите личный код, чтобы посмотреть отклики сварщиков</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="field">
+      <label>Ваш личный код</label>
+      <input id="ownerCodeInput" placeholder="Введите код заказа">
+    </div>
+    <button class="btn" type="button" id="findMyOrder">Найти мой заказ</button>
+    <div id="myOrderResult" style="margin-top:15px"></div>
+  </div>
+</section>
+
 <section id="publish"><div class="section-head"><div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div></div><div class="panel">
 <form id="orderForm" class="form-grid">
 <div class="field"><label>Название работы *</label><input id="title" required placeholder="Например: изготовить ворота"></div>
