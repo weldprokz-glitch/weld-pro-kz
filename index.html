@@ -1,771 +1,406 @@
 
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>WELD PRO KZ — Сварочная платформа Казахстана</title>
-
-<meta name="description" content="WELD PRO KZ — платформа для поиска сварщиков и заказов на сварочные работы в Казахстане.">
-
+<meta name="description" content="Платформа для поиска сварщиков и заказов на сварочные работы в Казахстане.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-
-:root {
-
-  --bg:#0b1018;
-
-  --panel:#131d2a;
-
-  --panel2:#192637;
-
-  --text:#f4f7fb;
-
-  --muted:#9eacbd;
-
-  --orange:#ff8a24;
-
-  --line:#263447;
-
-  --green:#35c98a;
-
-}
-
+:root{--bg:#0b1018;--panel:#131d2a;--panel2:#192637;--text:#f4f7fb;--muted:#9eacbd;--orange:#ff8a24;--line:#263447;--green:#35c98a}
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
-body{
-
-  margin:0;background:var(--bg);color:var(--text);
-
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
-
-header{
-
-  position:sticky;top:0;z-index:10;
-
-  background:rgba(11,16,24,.95);
-
-  border-bottom:1px solid var(--line);
-
-  backdrop-filter:blur(12px);
-
-}
-
-.nav{
-
-  max-width:1150px;margin:auto;padding:15px 20px;
-
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-
-}
-
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,24,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
-
-.logo span{color:var(--orange)}
-
-.navlinks{display:flex;gap:20px;align-items:center}
-
+.logo span,h1 span{color:var(--orange)}
+.navlinks{display:flex;gap:18px;align-items:center}
 .navlinks a{color:var(--muted);text-decoration:none;font-size:14px}
-
-.navlinks a:hover{color:white}
-
 .container{max-width:1150px;margin:auto;padding:0 20px}
-
-.hero{padding:70px 0 55px}
-
+.hero{padding:65px 0 50px}
 .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
-
 .eyebrow{color:var(--orange);font-weight:800;letter-spacing:2px;font-size:12px}
-
 h1{font-size:clamp(38px,6vw,65px);line-height:1.04;margin:15px 0}
-
-h1 span{color:var(--orange)}
-
 .hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}
-
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-
-.btn{
-
-  border:0;border-radius:10px;padding:14px 19px;
-
-  font-weight:800;background:var(--orange);color:#17120d;
-
-}
-
-.btn:hover{filter:brightness(1.1)}
-
+.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--orange);color:#17120d}
 .btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
-
-.hero-card{
-
-  background:linear-gradient(145deg,#1c2a3c,#111a26);
-
-  border:1px solid var(--line);border-radius:20px;padding:25px;
-
-}
-
+.btn:disabled{opacity:.55;cursor:wait}
+.hero-card{background:linear-gradient(145deg,#1c2a3c,#111a26);border:1px solid var(--line);border-radius:20px;padding:25px}
 .hero-card .big{font-size:52px;font-weight:900;color:var(--orange)}
-
 .hero-card p{font-size:14px}
-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-
 .stat{background:var(--panel);padding:15px;border-radius:12px}
-
 .stat strong{display:block;font-size:22px}
-
 .stat small{color:var(--muted)}
-
-section{padding:48px 0}
-
+section{padding:45px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
-
 h2{font-size:30px;margin:0 0 8px}
-
+h3{margin:12px 0 6px}
 .sub{color:var(--muted);margin:0;line-height:1.5}
-
-.panel{
-
-  background:var(--panel);border:1px solid var(--line);
-
-  border-radius:16px;padding:20px;
-
-}
-
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-
 .category{transition:.2s}
-
 .category:hover{border-color:var(--orange);transform:translateY(-2px)}
-
-.category .emoji{font-size:30px}
-
-.category h3{margin:12px 0 6px}
-
-.category p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-
-input,select,textarea{
-
-  width:100%;background:#0d1520;color:white;
-
-  border:1px solid var(--line);border-radius:9px;padding:13px;
-
-  outline:none;min-width:0;
-
-}
-
+.emoji{font-size:30px}
+.category p,.order p{color:var(--muted);font-size:14px;line-height:1.5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+input,select,textarea{width:100%;background:#0d1520;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;outline:none;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--orange)}
-
 .toolbar input{flex:1;min-width:180px}
-
 .toolbar select{width:auto;min-width:150px}
-
 .order-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-
-.order h3{margin:0 0 9px;font-size:18px}
-
-.order p{color:var(--muted);font-size:14px;line-height:1.5}
-
-.tag{display:inline-block;background:#26364a;color:#dbe8f6;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px 3px 3px 0}
-
+.order h3{margin:10px 0}
+.tag{display:inline-block;background:#26364a;color:#dbe8f6;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px}
 .price{font-size:21px;color:var(--green);font-weight:900;margin-top:12px}
-
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-
 .field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-
 .field.full{grid-column:1/-1}
-
 textarea{resize:vertical;min-height:95px}
-
-.calc-result{font-size:32px;font-weight:900;color:var(--green);margin:18px 0}
-
-.calc-note{color:var(--muted);font-size:13px}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-
-.step-number{font-size:28px;color:var(--orange);font-weight:900}
-
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
-
-footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-
 .notice{padding:12px;border:1px solid #66502e;background:#2a2115;color:#ffd49c;border-radius:10px;font-size:13px;line-height:1.5;margin-top:15px}
-
 .empty{color:var(--muted);padding:25px;text-align:center;grid-column:1/-1}
-
-.hidden{display:none}
-
+.calc-result{font-size:32px;font-weight:900;color:var(--green);margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step-number{font-size:28px;color:var(--orange);font-weight:900}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status-open{color:var(--green)}
+.status-closed{color:#ffbd70}
 @media(max-width:750px){
-
-  .nav{padding:13px 15px}
-
-  .navlinks{gap:12px}
-
-  .navlinks a{font-size:12px}
-
-  .hero{padding:45px 0 30px}
-
-  .hero-grid{grid-template-columns:1fr}
-
-  .grid{grid-template-columns:1fr 1fr}
-
-  .order-list{grid-template-columns:1fr}
-
-  .steps{grid-template-columns:1fr}
-
-  h2{font-size:25px}
-
+.nav{padding:13px 15px}.navlinks{gap:10px}.navlinks a{font-size:12px}
+.hero{padding:40px 0 25px}.hero-grid{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr 1fr}.order-list{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}h2{font-size:25px}
 }
-
 @media(max-width:430px){
-
-  .navlinks a:nth-child(2){display:none}
-
-  .grid{grid-template-columns:1fr}
-
-  .form-grid{grid-template-columns:1fr}
-
-  .field.full{grid-column:auto}
-
-  .stats{grid-template-columns:1fr 1fr 1fr}
-
-  .stat{padding:10px}
-
-  .stat strong{font-size:18px}
-
+.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
 }
-
 </style>
-
 </head>
-
 <body>
-
 <header>
-
-  <div class="nav">
-
-    <div class="logo">WELD <span>PRO</span> KZ</div>
-
-    <nav class="navlinks">
-
-      <a href="#home">Главная</a>
-
-      <a href="#orders">Заказы</a>
-
-      <a href="#calculator">Калькулятор</a>
-
-      <a href="#workers">Сварщикам</a>
-
-    </nav>
-
-  </div>
-
+<div class="nav">
+<div class="logo">WELD <span>PRO</span> KZ</div>
+<nav class="navlinks">
+<a href="#home">Главная</a><a href="#orders">Заказы</a>
+<a href="#calculator">Калькулятор</a><a href="#workers">Сварщикам</a>
+</nav>
+</div>
 </header>
 
 <main>
-
 <div class="container">
-
-  <section class="hero" id="home">
-
-    <div class="hero-grid">
-
-      <div>
-
-        <div class="eyebrow">ЕДИНАЯ ПЛАТФОРМА СВАРОЧНЫХ УСЛУГ</div>
-
-        <h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1>
-
-        <p>Находите заказы, проверенных исполнителей и клиентов. WELD PRO KZ объединяет сварщиков и заказчиков по всему Казахстану.</p>
-
-        <div class="actions">
-
-          <a href="#orders"><button class="btn">Найти заказ</button></a>
-
-          <a href="#publish"><button class="btn secondary">Разместить заказ</button></a>
-
-        </div>
-
-      </div>
-
-      <div class="hero-card">
-
-        <div class="eyebrow">WELD PRO KZ</div>
-
-        <div class="big">01</div>
-
-        <h2>Сварочная отрасль — в одном месте</h2>
-
-        <p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p>
-
-        <div class="stats">
-
-          <div class="stat"><strong id="statOrders">0</strong><small>Заказов</small></div>
-
-          <div class="stat"><strong>24/7</strong><small>Доступ</small></div>
-
-          <div class="stat"><strong>KZ</strong><small>Казахстан</small></div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <section id="categories">
-
-    <div class="section-head">
-
-      <div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div>
-
-    </div>
-
-    <div class="grid">
-
-      <div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div>
-
-      <div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div>
-
-      <div class="panel category"><div class="emoji">🚰</div><h3>Трубы и отопление</h3><p>Монтаж труб, ремонт систем и соединений.</p></div>
-
-      <div class="panel category"><div class="emoji">🚗</div><h3>Автосварка</h3><p>Ремонт кузова, глушителей и металлических деталей.</p></div>
-
-      <div class="panel category"><div class="emoji">🏭</div><h3>Промышленность</h3><p>Монтаж и ремонт промышленных конструкций.</p></div>
-
-      <div class="panel category"><div class="emoji">🛠️</div><h3>Ремонт металла</h3><p>Восстановление, усиление и ремонт изделий.</p></div>
-
-    </div>
-
-  </section>
-
-  <section id="orders">
-
-    <div class="section-head">
-
-      <div><h2>Лента заказов</h2><p class="sub">Свежие предложения на сварочные работы</p></div>
-
-    </div>
-
-    <div class="toolbar">
-
-      <input id="search" placeholder="Поиск по заказам..." oninput="renderOrders()">
-
-      <select id="cityFilter" onchange="renderOrders()">
-
-        <option value="">Все города</option>
-
-        <option>Астана</option><option>Алматы</option><option>Караганда</option>
-
-        <option>Шымкент</option><option>Актобе</option><option>Другой город</option>
-
-      </select>
-
-    </div>
-
-    <div class="order-list" id="orderList"></div>
-
-  </section>
-
-  <section id="publish">
-
-    <div class="section-head">
-
-      <div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители смогут связаться с вами</p></div>
-
-    </div>
-
-    <div class="panel">
-
-      <form id="orderForm" class="form-grid">
-
-        <div class="field">
-
-          <label>Название работы *</label>
-
-          <input id="title" required placeholder="Например: изготовить ворота">
-
-        </div>
-
-        <div class="field">
-
-          <label>Категория *</label>
-
-          <select id="category" required>
-
-            <option value="">Выберите категорию</option>
-
-            <option>Металлоконструкции</option><option>Сварочные работы</option>
-
-            <option>Трубы и отопление</option><option>Автосварка</option>
-
-            <option>Промышленность</option><option>Ремонт металла</option>
-
-          </select>
-
-        </div>
-
-        <div class="field">
-
-          <label>Город *</label>
-
-          <select id="city" required>
-
-            <option value="">Выберите город</option>
-
-            <option>Астана</option><option>Алматы</option><option>Караганда</option>
-
-            <option>Шымкент</option><option>Актобе</option><option>Другой город</option>
-
-          </select>
-
-        </div>
-
-        <div class="field">
-
-          <label>Бюджет, тенге</label>
-
-          <input id="budget" type="number" min="0" placeholder="Например: 50000">
-
-        </div>
-
-        <div class="field full">
-
-          <label>Описание работы *</label>
-
-          <textarea id="description" required placeholder="Что нужно сделать, размеры, материалы, сроки..."></textarea>
-
-        </div>
-
-        <div class="field">
-
-          <label>Телефон для связи *</label>
-
-          <input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX">
-
-        </div>
-
-        <div class="field">
-
-          <label>Ваше имя</label>
-
-          <input id="author" placeholder="Как к вам обращаться">
-
-        </div>
-
-        <div class="field full">
-
-          <button class="btn" type="submit">Опубликовать заказ</button>
-
-          <div class="notice">На начальном этапе размещение бесплатное. Не указывайте в описании пароли и другие конфиденциальные данные.</div>
-
-        </div>
-
-      </form>
-
-    </div>
-
-  </section>
-
-  <section id="calculator">
-
-    <div class="section-head">
-
-      <div><h2>Калькулятор сварочных работ</h2><p class="sub">Предварительная оценка стоимости</p></div>
-
-    </div>
-
-    <div class="panel">
-
-      <div class="form-grid">
-
-        <div class="field">
-
-          <label>Тип работ</label>
-
-          <select id="workType" onchange="calculate()">
-
-            <option value="3000">Простая сварка</option>
-
-            <option value="5000">Металлоконструкции</option>
-
-            <option value="7000">Сложные работы</option>
-
-            <option value="9000">Монтаж на объекте</option>
-
-          </select>
-
-        </div>
-
-        <div class="field">
-
-          <label>Количество часов</label>
-
-          <input id="hours" type="number" min="1" value="2" oninput="calculate()">
-
-        </div>
-
-      </div>
-
-      <div class="calc-result" id="result">6 000 ₸</div>
-
-      <div class="calc-note">Ориентировочная сумма. Реальная стоимость зависит от материала, сложности, объёма и условий работы.</div>
-
-    </div>
-
-  </section>
-
-  <section id="workers">
-
-    <div class="section-head">
-
-      <div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div>
-
-    </div>
-
-    <div class="grid">
-
-      <div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div>
-
-      <div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div>
-
-      <div class="panel"><div class="emoji">📈</div><h3>Развивайтесь</h3><p class="sub">Создавайте репутацию и расширяйте круг клиентов.</p></div>
-
-    </div>
-
-  </section>
-
-  <section id="about">
-
-    <div class="section-head">
-
-      <div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div>
-
-    </div>
-
-    <div class="steps">
-
-      <div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div>
-
-      <div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div>
-
-      <div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div>
-
-    </div>
-
-  </section>
-
+<section class="hero" id="home">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">ЕДИНАЯ ПЛАТФОРМА СВАРОЧНЫХ УСЛУГ</div>
+<h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1>
+<p>Находите заказы, сварщиков и клиентов. WELD PRO KZ объединяет сварочную отрасль Казахстана на одной платформе.</p>
+<div class="actions">
+<a href="#orders"><button class="btn">Найти заказ</button></a>
+<a href="#publish"><button class="btn secondary">Разместить заказ</button></a>
 </div>
+</div>
+<div class="hero-card">
+<div class="eyebrow">WELD PRO KZ</div><div class="big">01</div>
+<h2>Сварочная отрасль — в одном месте</h2>
+<p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p>
+<div class="stats">
+<div class="stat"><strong id="statOrders">—</strong><small>Заказов</small></div>
+<div class="stat"><strong>24/7</strong><small>Доступ</small></div>
+<div class="stat"><strong>KZ</strong><small>Казахстан</small></div>
+</div>
+</div>
+</div>
+</section>
 
+<section id="categories">
+<div class="section-head"><div><h2>Направления работ</h2><p class="sub">Основные категории сварочных услуг</p></div></div>
+<div class="grid">
+<div class="panel category"><div class="emoji">🏗️</div><h3>Металлоконструкции</h3><p>Каркасы, навесы, лестницы, ворота и ограждения.</p></div>
+<div class="panel category"><div class="emoji">🔥</div><h3>Сварочные работы</h3><p>Ручная дуговая сварка, полуавтомат, аргон.</p></div>
+<div class="panel category"><div class="emoji">🚰</div><h3>Трубы и отопление</h3><p>Монтаж труб, ремонт систем и соединений.</p></div>
+<div class="panel category"><div class="emoji">🚗</div><h3>Автосварка</h3><p>Ремонт кузова, глушителей и металлических деталей.</p></div>
+<div class="panel category"><div class="emoji">🏭</div><h3>Промышленность</h3><p>Монтаж и ремонт промышленных конструкций.</p></div>
+<div class="panel category"><div class="emoji">🛠️</div><h3>Ремонт металла</h3><p>Восстановление, усиление и ремонт изделий.</p></div>
+</div>
+</section>
+
+<section id="orders">
+<div class="section-head"><div><h2>Лента заказов</h2><p class="sub">Актуальные предложения на сварочные работы</p></div></div>
+<div class="toolbar">
+<input id="search" placeholder="Поиск по заказам...">
+<select id="cityFilter">
+<option value="">Все города</option><option>Астана</option><option>Алматы</option>
+<option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option>
+</select>
+</div>
+<div class="order-list" id="orderList"><div class="empty">Загружаем заказы...</div></div>
+</section>
+
+<section id="publish">
+<div class="section-head"><div><h2>Разместить заказ</h2><p class="sub">Опишите задачу — исполнители увидят вашу заявку</p></div></div>
+<div class="panel">
+<form id="orderForm" class="form-grid">
+<div class="field"><label>Название работы *</label><input id="title" required placeholder="Например: изготовить ворота"></div>
+<div class="field"><label>Категория *</label>
+<select id="category" required><option value="">Выберите категорию</option>
+<option>Металлоконструкции</option><option>Сварочные работы</option><option>Трубы и отопление</option><option>Автосварка</option><option>Промышленность</option><option>Ремонт металла</option></select></div>
+<div class="field"><label>Город *</label>
+<select id="city" required><option value="">Выберите город</option>
+<option>Астана</option><option>Алматы</option><option>Караганда</option><option>Шымкент</option><option>Актобе</option><option>Другой город</option></select></div>
+<div class="field"><label>Бюджет, тенге</label><input id="budget" type="number" min="0" placeholder="Например: 50000"></div>
+<div class="field full"><label>Описание работы *</label><textarea id="description" required placeholder="Что нужно сделать, размеры, материалы, сроки..."></textarea></div>
+<div class="field"><label>Телефон для связи *</label><input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX"></div>
+<div class="field"><label>Ваше имя</label><input id="author" placeholder="Как к вам обращаться"></div>
+<div class="field full">
+<button class="btn" type="submit" id="publishButton">Опубликовать заказ</button>
+<div class="notice">На начальном этапе размещение бесплатное. Телефон сохраняется в базе и не показывается в общей ленте заказов.</div>
+<p id="formMessage" class="sub" role="status"></p>
+</div>
+</form>
+</div>
+</section>
+
+<section id="calculator">
+<div class="section-head"><div><h2>Калькулятор сварочных работ</h2><p class="sub">Предварительная оценка стоимости</p></div></div>
+<div class="panel">
+<div class="form-grid">
+<div class="field"><label>Тип работ</label><select id="workType">
+<option value="3000">Простая сварка</option><option value="5000">Металлоконструкции</option>
+<option value="7000">Сложные работы</option><option value="9000">Монтаж на объекте</option>
+</select></div>
+<div class="field"><label>Количество часов</label><input id="hours" type="number" min="1" value="2"></div>
+</div>
+<div class="calc-result" id="result">6 000 ₸</div>
+<div class="sub">Ориентировочная сумма. Реальная стоимость зависит от материала, сложности, объёма и условий работы.</div>
+</div>
+</section>
+
+<section id="workers">
+<div class="section-head"><div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div></div>
+<div class="grid">
+<div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div>
+<div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div>
+<div class="panel"><div class="emoji">📈</div><h3>Развивайтесь</h3><p class="sub">Создавайте репутацию и расширяйте круг клиентов.</p></div>
+</div>
+</section>
+
+<section id="about">
+<div class="section-head"><div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div></div>
+<div class="steps">
+<div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div>
+<div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div>
+<div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div>
+</div>
+</section>
+
+<section id="adminAccess">
+<div class="section-head"><div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div></div>
+<div class="panel">
+<form id="adminLogin" class="form-grid">
+<div class="field"><label>Email администратора</label><input id="adminEmail" type="email" required autocomplete="username"></div>
+<div class="field"><label>Пароль</label><input id="adminPassword" type="password" required autocomplete="current-password"></div>
+<div class="field full"><button class="btn" type="submit">Войти в панель</button><p id="adminMessage" class="sub" role="status"></p></div>
+</form>
+<div id="adminPanel" class="hidden">
+<div class="toolbar"><strong>Управление заказами</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div>
+<div id="adminOrders" class="order-list"></div>
+</div>
+</div>
+</section>
+</div>
 </main>
 
-<footer>
-
-  <div class="container">
-
-    <div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div>
-
-    <div>© 2026 WELD PRO KZ. Все права защищены.</div>
-
-  </div>
-
-</footer>
+<footer><div class="container">
+<div><strong>WELD PRO KZ</strong> — сварочная платформа Казахстана</div>
+<div>© 2026 WELD PRO KZ. Все права защищены.</div>
+</div></footer>
 
 <script>
+const SUPABASE_URL = "https://bpozmwdoexotbpjscxeq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3Tuqp2HBafeehaT4GMGLVw_cNrBMj53";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const starterOrders = [
-
-  {
-
-    id:1,title:"Изготовить металлический навес",
-
-    category:"Металлоконструкции",city:"Астана",
-
-    description:"Нужен навес во дворе частного дома. Требуется сварка каркаса.",
-
-    budget:120000,phone:"",author:"Заказчик"
-
-  },
-
-  {
-
-    id:2,title:"Сварить ворота",
-
-    category:"Сварочные работы",city:"Алматы",
-
-    description:"Нужны металлические ворота по размерам заказчика.",
-
-    budget:80000,phone:"",author:"Заказчик"
-
-  }
-
-];
-
-function getOrders(){
-
-  try {
-
-    const saved=localStorage.getItem("weldpro_orders");
-
-    return saved ? JSON.parse(saved) : starterOrders;
-
-  } catch(e) {
-
-    return starterOrders;
-
-  }
-
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function saveOrders(orders){
-
-  localStorage.setItem("weldpro_orders",JSON.stringify(orders));
-
+async function getOrders() {
+ const {data,error} = await db.from("orders")
+ .select("id,title,category,city,budget,description,author,status,created_at")
+ .eq("status","open").order("created_at",{ascending:false});
+ if(error) {console.error(error); return null;}
+ return data || [];
 }
 
-function renderOrders(){
-
-  const list=document.getElementById("orderList");
-
-  const search=document.getElementById("search").value.toLowerCase();
-
-  const city=document.getElementById("cityFilter").value;
-
-  const orders=getOrders().filter(o=>{
-
-    const matches=(o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search);
-
-    return matches && (!city || o.city===city);
-
-  });
-
-  document.getElementById("statOrders").textContent=getOrders().length;
-
-  if(!orders.length){
-
-    list.innerHTML='<div class="empty">Заказов не найдено. Попробуйте изменить поиск.</div>';
-
-    return;
-
-  }
-
-  list.innerHTML=orders.map(o=>`
-
-    <article class="panel order">
-
-      <span class="tag">${escapeHTML(o.category)}</span>
-
-      <span class="tag">📍 ${escapeHTML(o.city)}</span>
-
-      <h3>${escapeHTML(o.title)}</h3>
-
-      <p>${escapeHTML(o.description)}</p>
-
-      <div class="price">${o.budget ? Number(o.budget).toLocaleString("ru-RU")+" ₸" : "Договорная цена"}</div>
-
-      <p>${escapeHTML(o.author || "Заказчик")}</p>
-
-      ${o.phone ? `<a href="tel:${escapeHTML(o.phone)}"><button class="btn">Связаться</button></a>` : ""}
-
-    </article>
-
-  `).join("");
-
+async function renderOrders() {
+ const list = document.getElementById("orderList");
+ list.innerHTML = '<div class="empty">Загружаем заказы...</div>';
+ const all = await getOrders();
+ if(all === null) {
+  list.innerHTML = '<div class="empty">Не удалось загрузить заказы. Проверьте подключение.</div>';
+  document.getElementById("statOrders").textContent = "—";
+  return;
+ }
+ const search = document.getElementById("search").value.toLowerCase();
+ const city = document.getElementById("cityFilter").value;
+ const orders = all.filter(o => {
+  const matches = (o.title+" "+o.description+" "+o.category+" "+o.city).toLowerCase().includes(search);
+  return matches && (!city || o.city === city);
+ });
+ document.getElementById("statOrders").textContent = all.length;
+ if(!orders.length) {
+  list.innerHTML = '<div class="empty">Заказов пока нет. Будьте первым, кто разместит заявку.</div>';
+  return;
+ }
+ list.innerHTML = orders.map(o => `
+ <article class="panel order">
+ <span class="tag">${escapeHTML(o.category)}</span>
+ <span class="tag">📍 ${escapeHTML(o.city)}</span>
+ <h3>${escapeHTML(o.title)}</h3>
+ <p>${escapeHTML(o.description)}</p>
+ <div class="price">${o.budget ? Number(o.budget).toLocaleString("ru-RU")+" ₸" : "Договорная цена"}</div>
+ <p>${escapeHTML(o.author || "Заказчик")}</p>
+ </article>`).join("");
 }
 
-function escapeHTML(value){
+document.getElementById("search").addEventListener("input",renderOrders);
+document.getElementById("cityFilter").addEventListener("change",renderOrders);
 
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-
-  }[c]));
-
-}
-
-document.getElementById("orderForm").addEventListener("submit",function(e){
-
-  e.preventDefault();
-
-  const order={
-
-    id:Date.now(),
-
-    title:document.getElementById("title").value.trim(),
-
-    category:document.getElementById("category").value,
-
-    city:document.getElementById("city").value,
-
-    budget:document.getElementById("budget").value,
-
-    description:document.getElementById("description").value.trim(),
-
-    phone:document.getElementById("phone").value.trim(),
-
-    author:document.getElementById("author").value.trim() || "Заказчик"
-
-  };
-
-  if(!order.title || !order.category || !order.city || !order.description || !order.phone){
-
-    alert("Заполните все обязательные поля.");
-
-    return;
-
-  }
-
-  const orders=getOrders();
-
-  orders.unshift(order);
-
-  saveOrders(orders);
-
-  this.reset();
-
-  renderOrders();
-
-  document.getElementById("orders").scrollIntoView({behavior:"smooth"});
-
-  alert("Заказ добавлен!");
-
+document.getElementById("orderForm").addEventListener("submit",async function(e) {
+ e.preventDefault();
+ const msg = document.getElementById("formMessage");
+ const button = document.getElementById("publishButton");
+ const order = {
+  title:document.getElementById("title").value.trim(),
+  category:document.getElementById("category").value,
+  city:document.getElementById("city").value,
+  budget:document.getElementById("budget").value || null,
+  description:document.getElementById("description").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  author:document.getElementById("author").value.trim() || "Заказчик",
+  status:"open"
+ };
+ button.disabled = true;
+ button.textContent = "Публикуем...";
+ msg.textContent = "";
+ const {error} = await db.from("orders").insert(order);
+ button.disabled = false;
+ button.textContent = "Опубликовать заказ";
+ if(error) {
+  console.error(error);
+  msg.textContent = "Не удалось опубликовать заказ. Проверьте подключение и попробуйте позже.";
+  return;
+ }
+ this.reset();
+ msg.textContent = "Заказ успешно опубликован!";
+ await renderOrders();
+ document.getElementById("orders").scrollIntoView({behavior:"smooth"});
 });
 
-function calculate(){
+function calculate() {
+ const rate = Number(document.getElementById("workType").value);
+ const hours = Math.max(1,Number(document.getElementById("hours").value)||1);
+ document.getElementById("result").textContent = (rate*hours).toLocaleString("ru-RU")+" ₸";
+}
+document.getElementById("workType").addEventListener("change",calculate);
+document.getElementById("hours").addEventListener("input",calculate);
 
-  const rate=Number(document.getElementById("workType").value);
+async function loadAdminOrders() {
+ const target = document.getElementById("adminOrders");
+ target.innerHTML = '<div class="empty">Загружаем...</div>';
+ const {data,error} = await db.from("orders")
+ .select("id,title,category,city,budget,description,author,status,created_at")
+ .order("created_at",{ascending:false});
+ if(error) {
+  console.error(error);
+  target.innerHTML = '<div class="empty">Не удалось загрузить заказы.</div>';
+  return;
+ }
+ if(!data || !data.length) {
+  target.innerHTML = '<div class="empty">Заказов пока нет.</div>';
+  return;
+ }
+ target.innerHTML = data.map(o => `
+ <article class="panel order">
+ <span class="tag">${escapeHTML(o.status)}</span>
+ <h3>${escapeHTML(o.title)}</h3>
+ <p>${escapeHTML(o.city)} · ${escapeHTML(o.category)}</p>
+ <p>${escapeHTML(o.description)}</p>
+ <div class="admin-actions">
+ <button class="btn secondary" type="button" data-toggle="${o.id}" data-status="${escapeHTML(o.status)}">${o.status==="open"?"Скрыть":"Опубликовать"}</button>
+ <button class="btn secondary" type="button" data-delete="${o.id}">Удалить</button>
+ </div>
+ </article>`).join("");
 
-  const hours=Math.max(1,Number(document.getElementById("hours").value)||1);
-
-  document.getElementById("result").textContent=(rate*hours).toLocaleString("ru-RU")+" ₸";
-
+ target.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click",async () => {
+   const next = button.dataset.status === "open" ? "closed" : "open";
+   const {error} = await db.from("orders").update({status:next}).eq("id",button.dataset.toggle);
+   if(error) {alert("Не удалось изменить статус заказа.");return;}
+   await loadAdminOrders();
+   await renderOrders();
+  });
+ });
+ target.querySelectorAll("[data-delete]").forEach(button => {
+  button.addEventListener("click",async () => {
+   if(!confirm("Удалить заказ без возможности восстановления?")) return;
+   const {error} = await db.from("orders").delete().eq("id",button.dataset.delete);
+   if(error) {alert("Не удалось удалить заказ.");return;}
+   await loadAdminOrders();
+   await renderOrders();
+  });
+ });
 }
 
+document.getElementById("adminLogin").addEventListener("submit",async e => {
+ e.preventDefault();
+ const msg = document.getElementById("adminMessage");
+ msg.textContent = "Проверяем доступ...";
+ const {data,error} = await db.auth.signInWithPassword({
+  email:document.getElementById("adminEmail").value.trim(),
+  password:document.getElementById("adminPassword").value
+ });
+ if(error) {
+  msg.textContent = "Не удалось войти. Проверьте email и пароль.";
+  return;
+ }
+ const {data:admin,error:adminError} = await db.from("admins")
+ .select("role").eq("user_id",data.user.id).maybeSingle();
+ if(adminError || !admin) {
+  await db.auth.signOut();
+  msg.textContent = "У этой учётной записи нет прав администратора.";
+  return;
+ }
+ document.getElementById("adminLogin").classList.add("hidden");
+ document.getElementById("adminPanel").classList.remove("hidden");
+ msg.textContent = "Вход выполнен.";
+ await loadAdminOrders();
+});
+
+document.getElementById("adminLogout").addEventListener("click",async () => {
+ await db.auth.signOut();
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminPassword").value = "";
+ document.getElementById("adminMessage").textContent = "Вы вышли из панели.";
+});
+
 renderOrders();
-
 calculate();
-
 </script>
-
 </body>
-
 </html>
+
+
 
