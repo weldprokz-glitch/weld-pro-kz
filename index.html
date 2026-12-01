@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">WELD <span>PRO</span> KZ</div><nav class="navlinks"><a href="#home">Главная</a><a href="#orders">Заказы</a><a href="#calculator">Калькулятор</a><a href="#workers">Сварщикам</a></nav></div></header>
+<header><div class="nav"><div class="logo">WELD <span>PRO</span> KZ</div><nav class="navlinks"><a href="#home">Главная</a><a href="#orders">Заказы</a><a href="#workers">Сварщикам</a></nav></div></header>
 <main><div class="container">
 <section class="hero" id="home"><div class="hero-grid"><div><div class="eyebrow">ЕДИНАЯ ПЛАТФОРМА СВАРОЧНЫХ УСЛУГ</div><h1>СВАРКА.<br><span>РАБОТА.</span><br>РЕЗУЛЬТАТ.</h1><p>Находите заказы, сварщиков и клиентов. WELD PRO KZ объединяет сварочную отрасль Казахстана на одной платформе.</p><div class="actions"><a href="#orders"><button class="btn">Найти заказ</button></a><a href="#publish"><button class="btn secondary">Разместить заказ</button></a></div></div>
 <div class="hero-card"><div class="eyebrow">WELD PRO KZ</div><div class="big">01</div><h2>Сварочная отрасль — в одном месте</h2><p>От частных заказов до крупных проектов. Развиваем профессиональное сообщество Казахстана.</p><div class="stats"><div class="stat"><strong id="statOrders">—</strong><small>Заказов</small></div><div class="stat"><strong>24/7</strong><small>Доступ</small></div><div class="stat"><strong>KZ</strong><small>Казахстан</small></div></div></div></div></section>
@@ -50,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="field"><label>Телефон для связи *</label><input id="phone" type="tel" required placeholder="+7 7XX XXX XX XX"></div><div class="field"><label>Ваше имя</label><input id="author" placeholder="Как к вам обращаться"></div>
 <div class="field full"><button class="btn" type="submit" id="publishButton">Опубликовать заказ</button><div class="notice">На начальном этапе размещение бесплатное. Телефон сохраняется в базе и не показывается в общей ленте заказов.</div><p id="formMessage" class="sub" role="status"></p></div>
 </form></div></section>
-<section id="calculator"><div class="section-head"><div><h2>Калькулятор сварочных работ</h2><p class="sub">Предварительная оценка стоимости</p></div></div><div class="panel"><div class="form-grid"><div class="field"><label>Тип работ</label><select id="workType"><option value="3000">Простая сварка</option><option value="5000">Металлоконструкции</option><option value="7000">Сложные работы</option><option value="9000">Монтаж на объекте</option></select></div><div class="field"><label>Количество часов</label><input id="hours" type="number" min="1" value="2"></div></div><div class="calc-result" id="result">6 000 ₸</div><div class="sub">Ориентировочная сумма. Реальная стоимость зависит от материала, сложности, объёма и условий работы.</div></div></section>
+
 <section id="workers"><div class="section-head"><div><h2>Раздел для сварщиков</h2><p class="sub">Развивайте профессиональные возможности вместе с нами</p></div></div><div class="grid"><div class="panel"><div class="emoji">📋</div><h3>Получайте заказы</h3><p class="sub">Следите за новыми заявками в своём городе.</p></div><div class="panel"><div class="emoji">🤝</div><h3>Находите клиентов</h3><p class="sub">Показывайте свои услуги и опыт заказчикам.</p></div><div class="panel"><div class="emoji">📈</div><h3>Развивайтесь</h3><p class="sub">Создавайте репутацию и расширяйте круг клиентов.</p></div></div></section>
 <section id="about"><div class="section-head"><div><h2>Как это работает</h2><p class="sub">Простой путь от задачи до результата</p></div></div><div class="steps"><div class="panel"><div class="step-number">01</div><h3>Создайте заказ</h3><p class="sub">Укажите город, описание и бюджет.</p></div><div class="panel"><div class="step-number">02</div><h3>Найдите исполнителя</h3><p class="sub">Выберите подходящего специалиста.</p></div><div class="panel"><div class="step-number">03</div><h3>Договоритесь</h3><p class="sub">Обсудите детали и выполните работу.</p></div></div></section>
 <section id="adminAccess"><div class="section-head"><div><h2>Администрирование</h2><p class="sub">Вход для администратора WELD PRO KZ</p></div></div><div class="panel"><form id="adminLogin" class="form-grid"><div class="field"><label>Email администратора</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field"><label>Пароль</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><div class="field full"><button class="btn" type="submit">Войти в панель</button><p id="adminMessage" class="sub" role="status"></p></div></form><div id="adminPanel" class="hidden"><div class="toolbar"><strong>Управление заказами</strong><button class="btn secondary" id="adminLogout" type="button">Выйти</button></div><div id="adminOrders" class="order-list"></div></div></div></section>
@@ -218,14 +218,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  }
 });
 
-function calculate(){
- const rate=Number(document.getElementById("workType").value);
- const hours=Math.max(1,Number(document.getElementById("hours").value)||1);
- document.getElementById("result").textContent=(rate*hours).toLocaleString("ru-RU")+" ₸";
-}
 
-document.getElementById("workType").addEventListener("change",calculate);
-document.getElementById("hours").addEventListener("input",calculate);
 
 async function loadAdminOrders(){
  const target=document.getElementById("adminOrders");
