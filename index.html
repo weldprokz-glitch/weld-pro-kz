@@ -322,6 +322,115 @@ document.getElementById("adminLogout").addEventListener("click",async()=>{
 });
 
 renderOrders();
-</script>
+// Окно заказа и отклик сварщика
+let selectedOrderId = null;
+
+const orderModal = document.createElement("div");
+orderModal.id = "orderModal";
+orderModal.style.cssText = "display:none;position:fixed;inset:0;z-index:1000;background:#000b;padding:18px;overflow:auto;";
+orderModal.innerHTML = `
+ <div style="max-width:600px;margin:35px auto;background:#131d2a;border:1px solid #263447;border-radius:16px;padding:20px;color:white">
+  <button type="button" id="closeOrderModal" class="btn secondary" style="float:right">Закрыть ✕</button>
+  <div id="orderDetails" style="clear:both;padding-top:12px"></div>
+  <h3>Откликнуться на заказ</h3>
+  <form id="responseForm">
+   <p><input id="workerName" required placeholder="Ваше имя"></p>
+   <p><input id="workerPhone" type="tel" required placeholder="Ваш телефон"></p>
+   <p><textarea id="workerMessage" placeholder="Напишите, чем можете помочь"></textarea></p>
+   <button class="btn" id="responseButton" type="submit">Отправить отклик</button>
+   <p id="responseMessage"></p>
+  </form>
+ </div>`;
+document.body.appendChild(orderModal);
+
+document.getElementById("closeOrderModal").onclick = () => {
+ orderModal.style.display = "none";
+};
+
+orderModal.addEventListener("click", e => {
+ if (e.target === orderModal) orderModal.style.display = "none";
+});
+
+// После отображения заказов делаем карточки открываемыми
+const originalRenderOrders = renderOrders;
+
+renderOrders = async function() {
+ await originalRenderOrders();
+
+ const all = await getOrders();
+ if (!all) return;
+
+ const search = document.getElementById("search").value.toLowerCase();
+ const city = document.getElementById("cityFilter").value;
+ const filtered = all.filter(o =>
+  (o.title + " " + o.description + " " + o.category + " " + o.city).toLowerCase().includes(search)
+  && (!city || o.city === city)
+ );
+
+ const cards = document.querySelectorAll("#orderList .order");
+
+ cards.forEach((card, index) => {
+  const order = filtered[index];
+  if (!order) return;
+
+  card.style.cursor = "pointer";
+  card.onclick = () => {
+   selectedOrderId = order.id;
+
+   document.getElementById("orderDetails").innerHTML = `
+    <span class="tag">${escapeHTML(order.category)}</span>
+    <span class="tag">📍 ${escapeHTML(order.city)}</span>
+    <h2>${escapeHTML(order.title)}</h2>
+    <p>${escapeHTML(order.description)}</p>
+    ${photosHTML(order.photos)}
+    <div class="price">${order.budget ? Number(order.budget).toLocaleString("ru-RU") + " ₸" : "Договорная цена"}</div>
+    <p>${escapeHTML(order.author || "Заказчик")}</p>
+   `;
+
+   document.getElementById("responseMessage").textContent = "";
+   document.getElementById("responseForm").reset();
+   orderModal.style.display = "block";
+  };
+
+  // Нажатие на фото открывает фото, а не окно заказа
+  card.querySelectorAll("a").forEach(link => {
+   link.addEventListener("click", e => e.stopPropagation());
+  });
+ });
+};
+
+// Сохранение отклика в Supabase
+document.getElementById("responseForm").addEventListener("submit", async e => {
+ e.preventDefault();
+
+ const button = document.getElementById("responseButton");
+ const message = document.getElementById("responseMessage");
+
+ if (!selectedOrderId) return;
+
+ button.disabled = true;
+ button.textContent = "Отправляем...";
+ message.textContent = "";
+
+ const response = {
+  order_id: selectedOrderId,
+  worker_name: document.getElementById("workerName").value.trim(),
+  worker_phone: document.getElementById("workerPhone").value.trim(),
+  message: document.getElementById("workerMessage").value.trim()
+ };
+
+ const { error } = await db.from("order_responses").insert(response);
+
+ if (error) {
+  console.error(error);
+  message.textContent = "Не удалось отправить. Попробуйте ещё раз.";
+ } else {
+  message.textContent = "Отклик отправлен!";
+  document.getElementById("responseForm").reset();
+ }
+
+ button.disabled = false;
+ button.textContent = "Отправить отклик";
+});</script>
 </body>
 </html>
